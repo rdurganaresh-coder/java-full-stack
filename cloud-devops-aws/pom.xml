@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://apache.org"
+         xmlns:xsi="http://w3.org"
+         xsi:schemaLocation="http://apache.org http://apache.org">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.durga</groupId>
+        <artifactId>java-full-stack</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>cloud-devops-aws</artifactId>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>aws-s3-dynamodb-sdk</module>
+        <module>docker-containerization</module>
+        <module>kubernetes-manifests</module>
+        <module>ci-cd-pipelines</module>
+        <module>observability-prometheus</module>
+    </modules>
+</project>
