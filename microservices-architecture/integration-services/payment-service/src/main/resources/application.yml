@@ -1,6 +1,0 @@
-server:
-  port: 8097
-
-spring:
-  application:
-    name: payment-service
