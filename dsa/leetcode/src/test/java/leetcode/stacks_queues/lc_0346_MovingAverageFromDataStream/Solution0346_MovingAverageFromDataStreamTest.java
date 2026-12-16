@@ -1,0 +1,4 @@
+package leetcode.stacks_queues.lc_0346_MovingAverageFromDataStream;
+
+public class Solution0346_MovingAverageFromDataStreamTest {
+}
