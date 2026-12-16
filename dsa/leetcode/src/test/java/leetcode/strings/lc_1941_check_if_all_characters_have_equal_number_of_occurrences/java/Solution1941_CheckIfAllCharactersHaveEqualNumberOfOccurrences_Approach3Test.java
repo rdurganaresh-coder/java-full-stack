@@ -1,0 +1,45 @@
+package leetcode.strings.lc_1941_check_if_all_characters_have_equal_number_of_occurrences.java;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import java.util.*;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Unit tests for {@link Solution1941_CheckIfAllCharactersHaveEqualNumberOfOccurrences_Approach3}.
+ * Problem: Check if All Characters Have Equal Number of Occurrences - https://leetcode.com/problems/check-if-all-characters-have-equal-number-of-occurrences/
+ *
+ * Test cases are generated from the examples in the problem statement.
+ */
+class Solution1941_CheckIfAllCharactersHaveEqualNumberOfOccurrences_Approach3Test {
+
+    private final Solution1941_CheckIfAllCharactersHaveEqualNumberOfOccurrences_Approach3 solution = new Solution1941_CheckIfAllCharactersHaveEqualNumberOfOccurrences_Approach3();
+
+    @Test
+    @DisplayName("Example 1")
+    void example1() {
+        // Input:  s = "abacbc"
+        // Output: true
+        String s = "abacbc";
+        boolean expected = true;
+
+        boolean actual = solution.areOccurrencesEqual(s);
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("Example 2")
+    void example2() {
+        // Input:  s = "aaabb"
+        // Output: false
+        String s = "aaabb";
+        boolean expected = false;
+
+        boolean actual = solution.areOccurrencesEqual(s);
+
+        assertEquals(expected, actual);
+    }
+}

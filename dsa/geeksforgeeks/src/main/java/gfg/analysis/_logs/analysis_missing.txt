@@ -1,0 +1,35 @@
+MISSING / FAILED problems: 2 failed, 3 partial
+Sheet: GeeksForgeeksUpdated.xlsx
+======================================================================
+
+--- FAILED (nothing saved) ---
+
+1. [#1668] Advanced Master Theorem For Divide And Conquer Recurrences
+   Folder: analysis/gfg_1668_advanced_master_theorem_for_divide_and_conquer_recurrences
+   URL:    https://www.geeksforgeeks.org/advanced-master-theorem-for-divide-and-conquer-recurrences/
+   - No Java or Python code found on page
+
+2. [#1669] Algorithm Practice Question Beginners Set 1
+   Folder: analysis/gfg_1669_algorithm_practice_question_beginners_set_1
+   URL:    https://www.geeksforgeeks.org/algorithm-practice-question-beginners-set-1/
+   - No Java or Python code found on page
+
+
+--- PARTIAL (saved, but something is missing) ---
+
+1. [#1667] A Time Complexity Question
+   Folder: analysis/gfg_1667_a_time_complexity_question
+   URL:    https://www.geeksforgeeks.org/a-time-complexity-question/
+   - No Input/Output examples found in the problem statement (tests have no cases)
+
+2. [#1670] Amortized Analysis Increment Counter
+   Folder: analysis/gfg_1670_amortized_analysis_increment_counter
+   URL:    https://www.geeksforgeeks.org/amortized-analysis-increment-counter/
+   - No Python solution found on page
+   - No Input/Output examples found in the problem statement (tests have no cases)
+
+3. [#1671] Interesting Time Complexity Question
+   Folder: analysis/gfg_1671_interesting_time_complexity_question
+   URL:    https://www.geeksforgeeks.org/interesting-time-complexity-question/
+   - No Python solution found on page
+   - No Input/Output examples found in the problem statement (tests have no cases)

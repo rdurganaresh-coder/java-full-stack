@@ -1,0 +1,57 @@
+SHEET ROWS NOT PROCESSED: 18
+Sheet: GeeksForgeeksUpdated.xlsx
+======================================================================
+
+1. line 1: duplicate URL (sheet Matrix)
+   A Boolean Matrix Question: -> https://www.geeksforgeeks.org/a-boolean-matrix-question/
+
+2. line 53: duplicate URL (sheet Matrix)
+   Count of possible hexagonal walks -> https://www.geeksforgeeks.org/count-possible-hexagonal-walks/
+
+3. line 59: duplicate URL (sheet Matrix)
+   Counts paths from a point to reach Origin -> https://www.geeksforgeeks.org/counts-paths-point-reach-origin/
+
+4. line 82: duplicate URL (sheet Matrix)
+   Find floor and ceil in an unsorted array -> https://www.geeksforgeeks.org/find-floor-ceil-unsorted-array/
+
+5. line 101: duplicate URL (sheet Matrix)
+   Find the largest area rectangular sub-matrix whose sum is equal to k -> https://www.geeksforgeeks.org/find-the-largest-area-rectangular-sub-matrix-whose-sum-is-equal-to-k/
+
+6. line 102: duplicate URL (sheet Matrix)
+   Find the largest rectangle of 1’s with swapping of columns allowed -> https://www.geeksforgeeks.org/find-the-largest-rectangle-of-1s-with-swapping-of-columns-allowed/
+
+7. line 106: duplicate URL (sheet Matrix)
+   Find the row with maximum number of 1s -> https://www.geeksforgeeks.org/find-the-row-with-maximum-number-1s/
+
+8. line 124: duplicate URL (sheet Matrix)
+   Inplace rotate square matrix by 90 degrees | Set 1 -> https://www.geeksforgeeks.org/inplace-rotate-square-matrix-by-90-degrees/
+
+9. line 126: duplicate URL (sheet Matrix)
+   Kronecker Product of two matrices -> https://www.geeksforgeeks.org/kronecker-product-two-matrices/
+
+10. line 168: duplicate URL (sheet Matrix)
+   Maximum sum rectangle in a 2D matrix | DP-27 -> https://www.geeksforgeeks.org/maximum-sum-rectangle-in-a-2d-matrix-dp-27/
+
+11. line 191: duplicate URL (sheet Matrix)
+   Move matrix elements in given direction and add elements with same value -> https://www.geeksforgeeks.org/move-matrix-elements-given-direction-add-elements-value/
+
+12. line 203: duplicate URL (sheet Matrix)
+   Number of paths with exactly k coins -> https://www.geeksforgeeks.org/number-of-paths-with-exactly-k-coins/
+
+13. line 208: duplicate URL (sheet Matrix)
+   Performance analysis of Row major and Column major order of storing arrays in C -> https://www.geeksforgeeks.org/performance-analysis-of-row-major-and-column-major-order-of-storing-arrays-in-c/
+
+14. line 215: duplicate URL (sheet Matrix)
+   Print a given matrix in spiral form -> https://www.geeksforgeeks.org/print-a-given-matrix-in-spiral-form/
+
+15. line 257: duplicate URL (sheet Matrix)
+   Program to find largest element in an array -> https://www.geeksforgeeks.org/c-program-find-largest-element-array/
+
+16. line 301: duplicate URL (sheet Matrix)
+   Sparse Matrix Representations | Set 3 ( CSR ) -> https://www.geeksforgeeks.org/sparse-matrix-representations-set-3-csr/
+
+17. line 307: duplicate URL (sheet Matrix)
+   Submatrix Sum Queries -> https://www.geeksforgeeks.org/submatrix-sum-queries/
+
+18. line 327: duplicate URL (sheet Matrix)
+   Validity of a given Tic-Tac-Toe board configuration -> https://www.geeksforgeeks.org/validity-of-a-given-tic-tac-toe-board-configuration/

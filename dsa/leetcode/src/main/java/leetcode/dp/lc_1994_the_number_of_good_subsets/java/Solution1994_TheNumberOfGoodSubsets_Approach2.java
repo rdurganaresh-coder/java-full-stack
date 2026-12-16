@@ -1,0 +1,130 @@
+package leetcode.dp.lc_1994_the_number_of_good_subsets.java;
+
+// Problem: The Number of Good Subsets
+// Approach 2/2: 4ms
+// Source: https://leetcode.com/problems/the-number-of-good-subsets/
+
+import java.util.*;
+
+import java.util.Arrays;
+
+/**
+ * [PROBLEM STATEMENT]
+ * #1994 - The Number of Good Subsets (Hard)
+ *
+ * You are given an integer array nums. We call a subset of nums good if its product can be represented as a
+ * product of one or more distinct prime numbers.
+ *
+ * - For example, if nums = [1, 2, 3, 4]:
+ *
+ * - [2, 3], [1, 2, 3], and [1, 3] are good subsets with products 6 = 2*3, 6 = 2*3, and 3 = 3 respectively.
+ *
+ * - [1, 4] and [4] are not good subsets with products 4 = 2*2 and 4 = 2*2 respectively.
+ *
+ * Return the number of different good subsets in nums modulo 10^9 + 7.
+ *
+ * A subset of nums is any array that can be obtained by deleting some (possibly none or all) elements from
+ * nums. Two subsets are different if and only if the chosen indices to delete are different.
+ *
+ * Example 1:
+ *
+ * Input: nums = [1,2,3,4]
+ * Output: 6
+ * Explanation: The good subsets are:
+ * - [1,2]: product is 2, which is the product of distinct prime 2.
+ * - [1,2,3]: product is 6, which is the product of distinct primes 2 and 3.
+ * - [1,3]: product is 3, which is the product of distinct prime 3.
+ * - [2]: product is 2, which is the product of distinct prime 2.
+ * - [2,3]: product is 6, which is the product of distinct primes 2 and 3.
+ * - [3]: product is 3, which is the product of distinct prime 3.
+ *
+ * Example 2:
+ *
+ * Input: nums = [4,2,3,15]
+ * Output: 5
+ * Explanation: The good subsets are:
+ * - [2]: product is 2, which is the product of distinct prime 2.
+ * - [2,3]: product is 6, which is the product of distinct primes 2 and 3.
+ * - [2,15]: product is 30, which is the product of distinct primes 2, 3, and 5.
+ * - [3]: product is 3, which is the product of distinct prime 3.
+ * - [15]: product is 15, which is the product of distinct primes 3 and 5.
+ *
+ * Constraints:
+ *
+ * - 1 <= nums.length <= 10^5
+ *
+ * - 1 <= nums[i] <= 30
+ */
+public class Solution1994_TheNumberOfGoodSubsets_Approach2 {
+    public int numberOfGoodSubsets(int[] nums) {
+        int MOD = 1000000007;
+        int[] primes = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29};
+        int[] masks = new int[31];
+
+        for (int num = 2; num <= 30; ++num) {
+            int mask = 0;
+            int temp = num;
+            boolean good = true;
+            for (int i = 0; i < primes.length; ++i) {
+                int p = primes[i];
+                if (temp % p == 0) {
+                    int count = 0;
+                    while (temp % p == 0) {
+                        temp /= p;
+                        count++;
+                    }
+                    if (count > 1) {
+                        good = false;
+                        break;
+                    }
+                    mask |= (1 << i);
+                }
+            }
+            if (good) {
+                masks[num] = mask;
+            } else {
+                masks[num] = -1; // Mark as not good
+            }
+        }
+
+        int[] counts = new int[31];
+        int count1 = 0;
+        for (int num : nums) {
+            if (num == 1) {
+                count1++;
+            } else if (num <= 30) {
+                counts[num]++;
+            }
+        }
+
+        long[] dp = new long[1 << 10];
+        dp[0] = 1;
+
+        for (int num = 2; num <= 30; ++num) {
+            if (masks[num] == -1 || counts[num] == 0) {
+                continue;
+            }
+            for (int mask = 0; mask < (1 << 10); ++mask) {
+                if (dp[mask] > 0 && (mask & masks[num]) == 0) {
+                    int newMask = mask | masks[num];
+                    dp[newMask] = (dp[newMask] + dp[mask] * counts[num]) % MOD;
+                }
+            }
+        }
+
+        long ans = 0;
+        for (int mask = 1; mask < (1 << 10); ++mask) {
+            ans = (ans + dp[mask]) % MOD;
+        }
+
+        if (count1 > 0) {
+            long powerOf2 = 1;
+            for (int i = 0; i < count1; ++i) {
+                powerOf2 = (powerOf2 * 2) % MOD;
+            }
+            ans = (ans * powerOf2) % MOD;
+        }
+
+        return (int) ans;
+    }
+}

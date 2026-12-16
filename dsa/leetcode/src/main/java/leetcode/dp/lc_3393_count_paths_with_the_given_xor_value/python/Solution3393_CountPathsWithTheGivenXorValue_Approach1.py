@@ -1,0 +1,36 @@
+# Problem: Count Paths With the Given XOR Value
+# Approach: DP || O(m) Space
+# Source: https://leetcode.com/problems/count-paths-with-the-given-xor-value/
+
+from __future__ import annotations
+import bisect, collections, functools, heapq, itertools, math
+from collections import Counter, defaultdict, deque
+from typing import *
+
+
+class Solution3393_CountPathsWithTheGivenXorValue_Approach1:
+    def countPathsWithXorValue(self, grid: List[List[int]], k: int) -> int:
+        mod = 1_000_000_007
+        n = len(grid)
+        m = len(grid[0])
+        dp = [[[-1 for _ in range(20)] for _ in range(m)] for _ in range(n)]
+
+        def f(i, j, curr):
+            if i >= n or j >= m:
+                return 0
+
+            curr ^= grid[i][j]
+
+            if i == n - 1 and j == m - 1:
+                return 1 if curr == k else 0
+
+            if dp[i][j][curr] != -1:
+                return dp[i][j][curr]
+
+            right = f(i, j + 1, curr) % mod
+            down = f(i + 1, j, curr) % mod
+
+            dp[i][j][curr] = (right + down) % mod
+            return dp[i][j][curr]
+
+        return f(0, 0, 0)

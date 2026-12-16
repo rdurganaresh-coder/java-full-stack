@@ -1,0 +1,23 @@
+MISSING / FAILED problems: 1 failed, 2 partial
+Sheet: GeeksForgeeksUpdated.xlsx
+======================================================================
+
+--- FAILED (nothing saved) ---
+
+1. [#1713] Backtracking Introduction
+   Folder: backtracking/gfg_1713_backtracking_introduction
+   URL:    https://www.geeksforgeeks.org/backtracking-introduction/
+   - No Java or Python code found on page
+
+
+--- PARTIAL (saved, but something is missing) ---
+
+1. [#1715] Warnsdorffs Algorithm Knights Tour Problem
+   Folder: backtracking/gfg_1715_warnsdorffs_algorithm_knights_tour_problem
+   URL:    https://www.geeksforgeeks.org/warnsdorffs-algorithm-knights-tour-problem/
+   - No Input/Output examples found in the problem statement (tests have no cases)
+
+2. [#1717] 8 Queen Problem
+   Folder: backtracking/gfg_1717_8_queen_problem
+   URL:    https://www.geeksforgeeks.org/8-queen-problem/
+   - No Input/Output examples found in the problem statement (tests have no cases)

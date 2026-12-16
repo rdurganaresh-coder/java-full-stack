@@ -1,0 +1,13 @@
+PROCESSED OK: 2 new, 0 already existed
+Sheet: GeeksForgeeksUpdated.xlsx
+======================================================================
+
+1. [#1714] The Knights Tour Problem Backtracking 1
+   Folder: backtracking/gfg_1714_the_knights_tour_problem_backtracking_1
+   URL:    https://www.geeksforgeeks.org/the-knights-tour-problem-backtracking-1/
+
+2. [#1716] N Queen Problem Backtracking 3
+   Folder: backtracking/gfg_1716_n_queen_problem_backtracking_3
+   URL:    https://www.geeksforgeeks.org/n-queen-problem-backtracking-3/
+
+--- already existed (skipped) ---

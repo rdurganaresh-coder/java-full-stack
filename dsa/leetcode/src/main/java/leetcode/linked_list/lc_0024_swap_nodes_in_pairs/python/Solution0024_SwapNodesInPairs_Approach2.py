@@ -1,0 +1,35 @@
+# Problem: Swap Nodes in Pairs
+# Approach: NeetCode Python
+# Source: https://leetcode.com/problems/swap-nodes-in-pairs/
+
+from __future__ import annotations
+import bisect, collections, functools, heapq, itertools, math
+from collections import Counter, defaultdict, deque
+from typing import *
+
+
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+class Solution0024_SwapNodesInPairs_Approach2:
+    def swapPairs(self, head: ListNode) -> ListNode:
+        dummy = ListNode(0, head)
+        prev, curr = dummy, head
+
+        while curr and curr.next:
+            # save ptrs
+            nxtPair = curr.next.next
+            second = curr.next
+
+            # reverse this pair
+            second.next = curr
+            curr.next = nxtPair
+            prev.next = second
+
+            # update ptrs
+            prev = curr
+            curr = nxtPair
+
+        return dummy.next

@@ -1,0 +1,20 @@
+MISSING / FAILED problems: 0 failed, 2 partial
+Sheet: GeeksForgeeksUpdated.xlsx
+======================================================================
+
+--- FAILED (nothing saved) ---
+
+(none)
+
+
+--- PARTIAL (saved, but something is missing) ---
+
+1. [#2150] 8 Puzzle Problem Using Branch And Bound
+   Folder: branch_and_bound/gfg_2150_8_puzzle_problem_using_branch_and_bound
+   URL:    https://www.geeksforgeeks.org/8-puzzle-problem-using-branch-and-bound/
+   - No Input/Output examples found in the problem statement (tests have no cases)
+
+2. [#2151] Implementation Of 0 1 Knapsack Using Branch And Bound
+   Folder: branch_and_bound/gfg_2151_implementation_of_0_1_knapsack_using_branch_and_bound
+   URL:    https://www.geeksforgeeks.org/implementation-of-0-1-knapsack-using-branch-and-bound/
+   - No Python solution found on page

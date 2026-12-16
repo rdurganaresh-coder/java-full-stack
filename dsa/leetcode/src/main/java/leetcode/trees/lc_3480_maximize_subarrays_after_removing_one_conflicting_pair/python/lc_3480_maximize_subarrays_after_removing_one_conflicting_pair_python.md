@@ -1,0 +1,448 @@
+[← Back to Trees & Tries](../../README.md)
+
+# 🧩 #3480 — Maximize Subarrays After Removing One Conflicting Pair (Python)
+
+## 📖 Problem Statement
+
+You are given an integer `n` which represents an array `nums` containing the numbers from 1 to `n` in order. Additionally, you are given a 2D array `conflictingPairs`, where `conflictingPairs[i] = [a, b]` indicates that `a` and `b` form a conflicting pair.
+
+Remove **exactly** one element from `conflictingPairs`. Afterward, count the number of non-empty subarrays of `nums` which do not contain both `a` and `b` for any remaining conflicting pair `[a, b]`.
+
+Return the **maximum** number of subarrays possible after removing **exactly** one conflicting pair.
+
+**Example 1:**
+
+**Input:** n = 4, conflictingPairs = [[2,3],[1,4]]
+
+**Output:** 9
+
+**Explanation:**
+
+  * Remove `[2, 3]` from `conflictingPairs`. Now, `conflictingPairs = [[1, 4]]`.
+  * There are 9 subarrays in `nums` where `[1, 4]` do not appear together. They are `[1]`, `[2]`, `[3]`, `[4]`, `[1, 2]`, `[2, 3]`, `[3, 4]`, `[1, 2, 3]` and `[2, 3, 4]`.
+  * The maximum number of subarrays we can achieve after removing one element from `conflictingPairs` is 9.
+
+
+
+**Example 2:**
+
+**Input:** n = 5, conflictingPairs = [[1,2],[2,5],[3,5]]
+
+**Output:** 12
+
+**Explanation:**
+
+  * Remove `[1, 2]` from `conflictingPairs`. Now, `conflictingPairs = [[2, 5], [3, 5]]`.
+  * There are 12 subarrays in `nums` where `[2, 5]` and `[3, 5]` do not appear together.
+  * The maximum number of subarrays we can achieve after removing one element from `conflictingPairs` is 12.
+
+
+
+**Constraints:**
+
+  * `2 <= n <= 10^5`
+  * `1 <= conflictingPairs.length <= 2 * n`
+  * `conflictingPairs[i].length == 2`
+  * `1 <= conflictingPairs[i][j] <= n`
+  * `conflictingPairs[i][0] != conflictingPairs[i][1]`
+
+---
+
+## 🐍 Python Solutions
+
+**Python tests:** [`Solution3480_MaximizeSubarraysAfterRemovingOneConflictingPair_Approach1_test.py`](../../../../../../test/python/trees/lc_3480_maximize_subarrays_after_removing_one_conflicting_pair/Solution3480_MaximizeSubarraysAfterRemovingOneConflictingPair_Approach1_test.py) · [`Solution3480_MaximizeSubarraysAfterRemovingOneConflictingPair_Approach2_test.py`](../../../../../../test/python/trees/lc_3480_maximize_subarrays_after_removing_one_conflicting_pair/Solution3480_MaximizeSubarraysAfterRemovingOneConflictingPair_Approach2_test.py) · [`Solution3480_MaximizeSubarraysAfterRemovingOneConflictingPair_Approach3_test.py`](../../../../../../test/python/trees/lc_3480_maximize_subarrays_after_removing_one_conflicting_pair/Solution3480_MaximizeSubarraysAfterRemovingOneConflictingPair_Approach3_test.py)
+
+### 🐍 Python 1: Official Editorial #1 — [`Solution3480_MaximizeSubarraysAfterRemovingOneConflictingPair_Approach1.py`](./Solution3480_MaximizeSubarraysAfterRemovingOneConflictingPair_Approach1.py)
+
+```python
+class Solution3480_MaximizeSubarraysAfterRemovingOneConflictingPair_Approach1:
+    def maxSubarrays(self, n: int, conflictingPairs: List[List[int]]) -> int:
+        bMin1 = [2**31 - 1] * (n + 1)
+        bMin2 = [2**31 - 1] * (n + 1)
+        for pair in conflictingPairs:
+            a = min(pair[0], pair[1])
+            b = max(pair[0], pair[1])
+            if bMin1[a] > b:
+                bMin2[a] = bMin1[a]
+                bMin1[a] = b
+            elif bMin2[a] > b:
+                bMin2[a] = b
+        res = 0
+        ib1 = n
+        b2 = 0x3FFFFFFF
+        delCount = [0] * (n + 1)
+        for i in range(n, 0, -1):
+            if bMin1[ib1] > bMin1[i]:
+                b2 = min(b2, bMin1[ib1])
+                ib1 = i
+            else:
+                b2 = min(b2, bMin1[i])
+            res += min(bMin1[ib1], n + 1) - i
+            delCount[ib1] += min(min(b2, bMin2[ib1]), n + 1) - min(
+                bMin1[ib1], n + 1
+            )
+        return res + max(delCount)
+```
+
+### 🐍 Python 2: Maximize Subarrays: A Single-Pass O(N) Solution [Python/C++/Java] — [`Solution3480_MaximizeSubarraysAfterRemovingOneConflictingPair_Approach2.py`](./Solution3480_MaximizeSubarraysAfterRemovingOneConflictingPair_Approach2.py)
+
+#### 📝 Explanation
+
+**Maximize Subarrays: A Single-Pass O(N) Solution [Python/C++/Java]**
+
+*Solving this problem by checking every possibility would be far too slow. The trick is to find an efficient way to count the valid subarrays. The most elegant solution involves a single sweep through the array, from `1` to `n`. In this one pass, we can cleverly calculate both the baseline number of valid subarrays (with all conflicts present) and, simultaneously, the maximum *additional* subarrays we could gain by removing just one conflict. This avoids any need for repeated calculations. Let's see how it works!*
+
+---
+
+**If you are a beginner don't forget to check the [Beginner Explanation](https://leetcode.com/problems/maximize-subarrays-after-removing-one-conflicting-pair/solutions/7005546/beginner-friendly-explanation-an-intuitive-single-pass-solution-python-c-java/?envType=daily-question&envId=2025-07-26)**
+
+---
+**Intuition**
+
+At its heart, this problem is about counting. Let's first simplify the goal: how do we even count "valid" subarrays for a fixed set of conflicts?
+
+- A subarray is defined by its start and end. Instead of checking all $O(N^2)$ pairs, let's iterate through each possible **endpoint** `r` from `1` to `n` and, for each one, figure out how many valid **start points** exist.
+
+- A subarray ending at `r` is `invalid` if it contains a conflicting pair `(u, v)` (where `u < v`). This happens if the subarray starts at or before `u` (`start <= u`) and ends at or after `v` (`end >= v`).
+
+- For our subarray ending at `r`, this means any pair `(u,v)` where `v <= r` imposes a restriction. It forbids us from starting our subarray at any position `i <= u`.
+
+- This leads to the core concept: the **Forbidden Start**. For any endpoint `r`, there is a single "most forbidden" start position, which is the largest `u` from any conflict `(u, v)` seen so far (where `v <= r`). Let's call this value `F(r)`.
+- Any valid subarray ending at `r` *must* start after `F(r)`. The number of valid subarrays ending at `r` is therefore `r - F(r)`.
+
+The total base score (with all conflicts) is simply the sum of `r - F(r)` for all `r` from `1` to `n`.
+
+**The Leap to a Single Pass**
+
+Now, how do we handle removing one pair? Instead of actually removing each pair and re-calculating, we can ask a different question during our single pass:
+
+> "At my current endpoint `r`, what is my `F(r)`? And what *would it be* if the conflict causing `F(r)` was gone?"
+
+To answer this, we must track not just the single most restrictive `u` (`top1`), but also the **second-most restrictive `u` (`top2`)** seen so far.
+
+This is the central intuition:
+1.  The `top1` value at step `r` is our `F(r)`. We use it to calculate the **base score** contribution: `r - top1`.
+2.  The `top2` value is our backup. The difference, `top1 - top2`, represents the **instantaneous gain** at this specific step `r` if the `top1` conflict were removed. The number of valid starts would increase from `r - top1` to `r - top2`, a gain of exactly `top1 - top2`.
+
+By iterating from `r = 1` to `n` and keeping track of `top1` and `top2`, we can add up the base contributions to get our final base score, and simultaneously add up the instantaneous gains for each potential conflict to find which one gives the best total bonus.
+
+---
+
+**Approach**
+
+Our single-pass game plan is as follows:
+
+1.  **Organize Conflicts:** First, group all conflicting `u` values by their endpoint `v`. An array of lists, `right`, is perfect, where `right[v]` stores all `u`'s for conflicts `(u, v)`.
+
+2.  **Initialize:** We'll create three variables to manage our single sweep:
+    * `ans`: An accumulator for the **base score**, starting at 0.
+    * `left`: A two-element list `[top1, top2]`, initialized to `[0, 0]`. This tracks the two most restrictive `u` values seen so far. `left[0]` will serve as our running "Forbidden Start".
+    * `bonus`: An array of size `n+1`, initialized to zeros. `bonus[u]` will accumulate the total score gain if the critical conflict involving `u` is the one we choose to remove.
+
+3.  **Single Sweep:** We iterate with a variable `r` from `1` to `n`. In each iteration, we perform these three actions:
+    * **Update State:** Check `right[r]` for any new conflicts ending at `r`. Use these to update the `left = [top1, top2]` tracker, ensuring it always holds the two largest `u` values encountered up to this point.
+    * **Calculate Base Contribution:** The current `top1` (`left[0]`) is the most restrictive forbidden start. The number of valid subarrays ending at `r` is `r - left[0]`. We add this to our `ans`.
+    * **Calculate Bonus Contribution:** The difference `left[0] - left[1]` is the gain we'd get for this specific step `r` if the `top1` conflict were removed. We add this gain to `bonus[left[0]]`, effectively crediting the conflict `u = left[0]` for this potential score increase.
+
+4.  **Final Result:** After the loop, `ans` holds the total base score. The maximum value in the `bonus` array is the largest possible gain we can get. The final answer is **`ans + max(bonus)`**.
+
+---
+
+**Walkthrough with an Example**
+
+Let's use `n = 5` and `conflictingPairs = [[1, 3], [2, 4], [1, 4]]`.
+
+**1. Pre-computation (Building the `right` array)**
+
+We start with an empty `right` array of lists, size `n+1`.
+`right = [[], [], [], [], [], []]`
+
+We process each pair `[a, b]` from the input:
+1.  **Pair `[1, 3]`:** The larger number is `3`, the smaller is `1`. We add `1` to the list at index `3`.
+    `right` is now `[[], [], [], [1], [], []]`
+2.  **Pair `[2, 4]`:** The larger number is `4`, the smaller is `2`. We add `2` to the list at index `4`.
+    `right` is now `[[], [], [], [1], [2], []]`
+3.  **Pair `[1, 4]`:** The larger number is `4`, the smaller is `1`. We add `1` to the list at index `4`.
+    `right` is now `[[], [], [], [1], [2, 1], []]`
+
+Our final `right` array is: `right[3] = [1]` and `right[4] = [1, 2]`.
+
+**2. Single Sweep:**
+We initialize `ans = 0`, `left = [0, 0]`, and `bonus = [0, 0, 0, 0, 0, 0]`.
+Let's trace the loop from `r = 1` to `5`.
+
+| r | New `l`'s @ `r` | `left` (before) | `left` (after) | `ans += r - left[0]` | `bonus` Update |
+|---|---|---|---|---|---|
+| 1 | `[]` | `[0, 0]` | `[0, 0]` | `ans += 1 - 0 = 1` | `bonus[0] += 0-0` |
+| 2 | `[]` | `[0, 0]` | `[0, 0]` | `ans += 2 - 0 = 2` | `bonus[0] += 0-0` |
+| 3 | `[1]` | `[0, 0]` | `[1, 0]` | `ans += 3 - 1 = 2` | `bonus[1] += 1-0 = 1` |
+| 4 | `[1, 2]` | `[1, 0]` | `[2, 1]` | `ans += 4 - 2 = 2` | `bonus[2] += 2-1 = 1` |
+| 5 | `[]` | `[2, 1]` | `[2, 1]` | `ans += 5 - 2 = 3` | `bonus[2] += 2-1 = 1` |
+
+**Explanation of a few steps:**
+* **r = 3:** We find a new conflict `(1, 3)`. The `l` is `1`. Our `left` tracker was `[0, 0]`. Since `1 > 0`, `left` becomes `[1, 0]`. The `forbidden_start` is now `1`. The potential gain at this step is `1 - 0 = 1`, which we add to `bonus[1]`.
+* **r = 4:** We find two new conflicts, `(1, 4)` and `(2, 4)`. Our `left` is `[1, 0]`. Processing `l=1` doesn't change it. Processing `l=2` makes `left` become `[2, 1]`. The `forbidden_start` is `2`. The potential gain is `2 - 1 = 1`, which we add to `bonus[2]`.
+* **r = 5:** No new conflicts. The state `left=[2,1]` carries over. `forbidden_start` is still `2`. The potential gain is still `2-1=1`, which we again add to `bonus[2]`.
+
+**3. Final Result:**
+* The final base score is `ans = 1 + 2 + 2 + 2 + 3 = 10`.
+* The final `bonus` array is `[0, 1, 2, 0, 0, 0]`.
+* The maximum possible gain is `max(bonus) = 2`.
+* The final answer is `ans + max(bonus) = 10 + 2 = 12`.
+
+---
+
+<details id="beginner-explanation"> <summary>
+Beginner Friendly Explanation
+</summary>
+
+**Part 1: The Core Idea - The "Forbidden Start"**
+
+First, let's solve a simpler problem: **How do we count all valid subarrays if we don't remove any conflicts?**
+
+The most efficient way is to iterate from `r = 1` to `n`, where `r` is the **endpoint** of a subarray. At each `r`, we'll count how many valid subarrays end at that exact position. The grand total will be the sum of these counts.
+
+A conflict like `(1, 3)` creates a rule: "Any subarray that ends at position 3 or later is forbidden from starting at position 1 or earlier."
+
+As we iterate, we collect these rules. The **"Forbidden Start"** for any endpoint `r` is the *strictest* rule we've encountered so far. It's the largest `u` from any active conflict `(u, v)` where `v <= r`.
+
+The number of valid subarrays ending at `r` is found with a simple formula:
+**Count at step `r` = `r` - `Forbidden Start`**
+
+**Tracing the Base Count Calculation**
+
+Let's trace this with `n = 5`, `conflicts = [[1, 3], [2, 4], [1, 4]]`. Our goal is to find the base score.
+
+* **`r = 1`:**
+    * Active Conflicts: None.
+    * Forbidden Start: **0**.
+    * Count for this step: `1 - 0 = 1`. (`[1]`)
+    * **Total Score so far: 1**
+
+* **`r = 2`:**
+    * Active Conflicts: None.
+    * Forbidden Start: **0**.
+    * Count for this step: `2 - 0 = 2`. (`[2]`, `[1, 2]`)
+    * **Total Score so far: 1 + 2 = 3**
+
+* **`r = 3`:**
+    * Active Conflicts: `(1, 3)`. The rule is "don't start at or before 1".
+    * Forbidden Start: **1**.
+    * Count for this step: `3 - 1 = 2`. (`[2, 3]`, `[3]`)
+    * **Total Score so far: 3 + 2 = 5**
+
+* **`r = 4`:**
+    * Active Conflicts: `(1, 3)`, `(1, 4)`, `(2, 4)`. The rules are "don't start <= 1" and "don't start <= 2".
+    * Forbidden Start: The strictest rule is the largest `u`, so it's **2**.
+    * Count for this step: `4 - 2 = 2`. (`[3, 4]`, `[4]`)
+    * **Total Score so far: 5 + 2 = 7**
+
+* **`r = 5`:**
+    * Active Conflicts: Same as `r=4`.
+    * Forbidden Start: The strictest rule is still from `(2, 4)`, so it remains **2**.
+    * Count for this step: `5 - 2 = 3`. (`[3,4,5]`, `[4,5]`, `[5]`)
+    * **Total Score so far: 7 + 3 = 10**
+
+After the pass, the total base score is **10**. This is what the `ans` variable in the code calculates.
+
+---
+
+**Part 2: The Leap - Finding the Best "Bonus"**
+
+Now for the main trick. We can find the best possible bonus at the same time. At each step, we ask:
+
+> "If the rule that gave me my current 'Forbidden Start' was removed, what would my *new* 'Forbidden Start' be?"
+
+To answer this, we must track the **top two** strictest rules.
+* **`top1`**: The "Forbidden Start" we just used. It's the largest `u` from all active conflicts.
+* **`top2`**: The **second-largest `u`**. This is our backup—the rule that would take over if the `top1` conflict was gone.
+
+The **gain** we get at any single step `r` is the difference in the number of subarrays:
+* Original count: `r - top1`
+* Bonus count: `r - top2`
+* **Gain at step `r`**: `(r - top2) - (r - top1)` = **`top1 - top2`**
+
+The `bonus` array acts as a scoreboard. When we calculate a gain, we add it to the tally for the conflict that caused it.
+
+**Tracing the Full Logic (Base + Bonus)**
+
+Let's trace again, this time tracking `top1`, `top2`, and the `bonus` array.
+
+* **`r = 3`:**
+    * Active Conflicts: `(1, 3)`.
+    * `top1 = 1`, `top2 = 0`.
+    * Base Count: `ans += 3 - 1 = 2`. (`ans` is now 5).
+    * Gain: `top1 - top2 = 1 - 0 = 1`.
+    * Update Scoreboard: This gain is for removing the conflict starting at `u=1`. So, `bonus[1] += 1`.
+
+* **`r = 4`:**
+    * Active Conflicts give `u` values of `{1, 1, 2}`.
+    * `top1 = 2`, `top2 = 1`.
+    * Base Count: `ans += 4 - 2 = 2`. (`ans` is now 7).
+    * Gain: `top1 - top2 = 2 - 1 = 1`.
+    * Update Scoreboard: This gain is for removing the conflict starting at `u=2`. So, `bonus[2] += 1`.
+
+* **`r = 5`:**
+    * Active Conflicts are the same.
+    * `top1 = 2`, `top2 = 1`.
+    * Base Count: `ans += 5 - 2 = 3`. (`ans` is now 10).
+    * Gain: `top1 - top2 = 2 - 1 = 1`.
+    * Update Scoreboard: This gain is also for the conflict starting at `u=2`. So, `bonus[2] += 1`.
+
+**Final Result**
+
+* The final **Base Score (`ans`)** is **10**.
+* The final **Bonus Scoreboard (`bonus`)** shows `bonus[1]=1` and `bonus[2]=2`.
+* The **Maximum Bonus** we can get is `max(bonus) = 2`.
+* The final answer is **`Base Score + Max Bonus`** = `10 + 2 = 12`.
+
+</details>
+
+---
+
+**Complexity**
+
+* **Time complexity:** $$O(N + P)$$
+    * Where $N$ is the input integer and $P$ is the number of conflicting pairs.
+    * Building the `right` array takes $O(P)$.
+    * The main loop runs $N$ times. The inner loop that processes new conflicts at `r` runs a total of $P$ times across all outer loop iterations.
+    * This gives a very efficient linear time complexity.
+
+* **Space complexity:** $$O(N + P)$$
+    * The `right` array requires $O(P)$ space to store the pairs and $O(N)$ for the list itself. The `bonus` array requires $O(N)$ space.
+
+---
+**1. Pre-computation**
+
+- `right = [[] for _ in range(n + 1)]`
+    - This line initializes a list of lists named `right`. The size is `n + 1` to comfortably handle the 1-based indexing of the problem's numbers. The purpose of this structure is to group conflicts by their endpoint; `right[v]` will store a list of all starting points `u` that form a pair `(u, v)`.
+
+- `for a, b in conflictingPairs:`
+    - This loop iterates through each `[a, b]` pair in the input `conflictingPairs`.
+
+- `right[max(a, b)].append(min(a, b))`
+    - For each pair, it identifies the larger number as the endpoint `v` and the smaller number as the start point `u`.
+    - It then appends the start point `u` to the list at the corresponding endpoint's index, `right[v]`.
+
+---
+**2. Initialization**
+
+- `ans = 0`
+    - Initializes a variable `ans` to `0`. This variable will accumulate the total count of valid subarrays with all conflicts present (the base score).
+
+- `left = [0, 0]`
+    - Initializes a list `left` with two zeros. This list acts as a state tracker throughout the loop.
+        - `left[0]` will always store the largest forbidden start (`top1`) seen so far.
+        - `left[1]` will store the second-largest forbidden start (`top2`) seen so far.
+
+- `bonus = [0] * (n + 1)`
+    - Initializes a list `bonus` of size `n + 1` with all zeros. This array will act as a scoreboard. `bonus[u]` will accumulate the total potential gain in subarrays if the critical conflict starting at `u` were to be removed.
+
+---
+**3. The Single Pass**
+
+- `for r in range(1, n + 1):`
+    - This is the main loop that iterates through each possible subarray endpoint `r`, from `1` up to `n`.
+
+- `for l in right[r]:`
+    - Inside the main loop, this inner loop checks for any new conflicts that end at the current position `r`. It iterates through the list of starting points `l` that were pre-computed into `right[r]`.
+
+- `if l > left[0]: ... elif l > left[1]: ...`
+    - This block updates the `left` tracker with the new conflict start `l`.
+    - If `l` is greater than the current `top1` (`left[0]`), `l` becomes the new `top1`, and the old `top1` is demoted to `top2`.
+    - Otherwise, if `l` is greater than the current `top2` (`left[1]`), it becomes the new `top2`.
+
+- `ans += r - left[0]`
+    - This line calculates the number of valid subarrays ending at the current endpoint `r` and adds it to the base score `ans`. The number of valid starts is `r` minus the current forbidden start, which is `left[0]`.
+
+- `if left[0] > 0: ... bonus[left[0]] += left[0] - left[1]`
+    - This line calculates the potential gain for the current step `r`.
+    - The gain is the difference between the top two forbidden starts (`left[0] - left[1]`).
+    - This gain is added to the `bonus` scoreboard at the index corresponding to the start of the conflict that is currently most restrictive (`left[0]`). The `if left[0] > 0` check ensures this only happens when there is an active conflict.
+
+---
+**4. Final Result**
+
+- `return ans + max(bonus)`
+    - After the loop completes, `ans` holds the total base score.
+    - `max(bonus)` finds the highest total gain from removing any single critical conflict.
+    - The function returns the sum of the base score and the best possible gain, which is the maximum number of subarrays possible.
+
+</details>
+
+---
+I hope this explanation made the solution clear! If it did, please consider upvoting this post to help other developers find it. Thank you and happy coding! 🚀
+
+_Explanation source: [original post](https://leetcode.com/problems/maximize-subarrays-after-removing-one-conflicting-pair/solutions/7005474/)_
+
+```python
+from typing import List
+
+class Solution3480_MaximizeSubarraysAfterRemovingOneConflictingPair_Approach2:
+    def maxSubarrays(self, n: int, conflictingPairs: List[List[int]]) -> int:
+
+        # Group all `u` values by their `v` endpoint
+        right = [[] for _ in range(n + 1)]
+        for a, b in conflictingPairs:
+            right[max(a, b)].append(min(a, b))
+
+        # Base score
+        ans = 0 
+        # `left` stores [top1, top2] `u` values seen so far, where top1 >= top2.
+        # `left[0]` acts as our running `forbidden_start`.
+        left = [0, 0] 
+        # `bonus[u]` accumulates the total gain if the critical conflict involving `u` is removed.
+        bonus = [0] * (n + 1)
+
+        # Single pass from r = 1 to n
+        for r in range(1, n + 1):
+            # Check for new conflicts ending at `r` and update `left`
+            for l in right[r]:
+                # This is a concise trick to update the top two seen values
+                if l > left[0]:
+                    left = [l, left[0]]
+                elif l > left[1]:
+                    left = [left[0], l]
+
+            # Add the count for this endpoint to the base score
+            ans += r - left[0]
+
+            # The gain at this step is the difference between the top two forbidden starts.
+            # We add this gain to the tally for the `u` value causing the restriction (`left[0]`).
+            if left[0] > 0:
+                bonus[left[0]] += left[0] - left[1]
+
+        # The final result is the base score plus the maximum possible gain.
+        return ans + max(bonus)
+```
+
+### 🐍 Python 3: [Python] Greedy — [`Solution3480_MaximizeSubarraysAfterRemovingOneConflictingPair_Approach3.py`](./Solution3480_MaximizeSubarraysAfterRemovingOneConflictingPair_Approach3.py)
+
+#### 📝 Explanation
+
+`left = [l0, l1]` tracks the maximum and second maximum left endpoint from all intervals seen thus far.
+
+For each subarray ending at `r`, all subarrays `[l0+1, r]` are valid, so we can add `r - l0` to the answer.
+
+Additionally, if we remove the conflict corresponding to `l0`, the next restriction would be `l1` instead and we would gain `l0 - l1`.  This is added up over all such `r`.
+
+_Explanation source: [original post](https://leetcode.com/problems/maximize-subarrays-after-removing-one-conflicting-pair/solutions/6515832/)_
+
+```python
+class Solution3480_MaximizeSubarraysAfterRemovingOneConflictingPair_Approach3:
+    def maxSubarrays(self, N: int, A: List[List[int]]) -> int:
+        right = [[] for _ in range(N + 1)]
+        for a, b in A:
+            right[max(a, b)].append(min(a, b))
+
+        ans = 0
+        left = [0, 0]
+        imp = [0] * (N + 1)
+        for r in range(1, N + 1):
+            for l in right[r]:
+                left = max(left, [l, left[0]], [left[0], l])
+            ans += r - left[0]
+            imp[left[0]] += left[0] - left[1]
+
+        return ans + max(imp)
+```

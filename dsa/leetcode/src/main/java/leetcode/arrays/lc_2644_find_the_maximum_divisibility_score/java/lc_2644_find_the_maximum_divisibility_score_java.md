@@ -1,0 +1,198 @@
+<a id="top"></a>
+
+[← Back to Arrays, Hashing & Greedy](../../README.md)
+
+<div align="center">
+
+# 🧩 #2644 — Find the Maximum Divisibility Score
+
+### *Arrays, Hashing & Greedy · Array*
+
+![Difficulty](https://img.shields.io/badge/Difficulty-Easy-1E8E3E?style=for-the-badge)
+![Language](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Approaches](https://img.shields.io/badge/Approaches-2-blue?style=for-the-badge)
+
+</div>
+
+---
+
+## 📊 At a Glance
+
+| 🆔 Problem ID | 🎯 Difficulty | 🏷️ Topics | 💻 Java Source(s) | 🔗 LeetCode |
+
+| :-: | :-: | :--- | :--- | :-: |
+
+| **#2644** | 🟢 Easy | Array | [`Solution2644_FindTheMaximumDivisibilityScore_Approach1.java`](./Solution2644_FindTheMaximumDivisibilityScore_Approach1.java) · [`Solution2644_FindTheMaximumDivisibilityScore_Approach2.java`](./Solution2644_FindTheMaximumDivisibilityScore_Approach2.java) | [Open Problem](https://leetcode.com/problems/find-the-maximum-divisibility-score/) |
+
+---
+
+## 🧭 Quick Navigation
+
+- [**📖 Problem Statement**](#-problem-statement) — Schema, description, examples, and constraints
+
+- [**☕ Java Solutions**](#-java-solutions) — Multi-approach solutions
+
+- [**🧪 Test Classes**](#-test-classes) — Tests generated from the statement examples
+
+---
+
+## 📖 Problem Statement
+
+You are given two integer arrays `nums` and `divisors`.
+
+The **divisibility score** of `divisors[i]` is the number of indices `j` such that `nums[j]` is divisible by `divisors[i]`.
+
+Return the integer `divisors[i]` with the **maximum** divisibility score. If multiple integers have the maximum score, return the smallest one.
+
+**Example 1:**
+
+**Input:** nums = [2,9,15,50], divisors = [5,3,7,2]
+
+**Output:** 2
+
+**Explanation:**
+
+The divisibility score of `divisors[0]` is 2 since `nums[2]` and `nums[3]` are divisible by 5.
+
+The divisibility score of `divisors[1]` is 2 since `nums[1]` and `nums[2]` are divisible by 3.
+
+The divisibility score of `divisors[2]` is 0 since none of the numbers in `nums` is divisible by 7.
+
+The divisibility score of `divisors[3]` is 2 since `nums[0]` and `nums[3]` are divisible by 2.
+
+As `divisors[0]`, `divisors[1]`, and `divisors[3]` have the same divisibility score, we return the smaller one which is `divisors[3]`.
+
+**Example 2:**
+
+**Input:** nums = [4,7,9,3,9], divisors = [5,2,3]
+
+**Output:** 3
+
+**Explanation:**
+
+The divisibility score of `divisors[0]` is 0 since none of numbers in `nums` is divisible by 5.
+
+The divisibility score of `divisors[1]` is 1 since only `nums[0]` is divisible by 2.
+
+The divisibility score of `divisors[2]` is 3 since `nums[2]`, `nums[3]` and `nums[4]` are divisible by 3.
+
+**Example 3:**
+
+**Input:** nums = [20,14,21,10], divisors = [10,16,20]
+
+**Output:** 10
+
+**Explanation:**
+
+The divisibility score of `divisors[0]` is 2 since `nums[0]` and `nums[3]` are divisible by 10.
+
+The divisibility score of `divisors[1]` is 0 since none of the numbers in `nums` is divisible by 16.
+
+The divisibility score of `divisors[2]` is 1 since `nums[0]` is divisible by 20.
+
+**Constraints:**
+
+  * `1 <= nums.length, divisors.length <= 1000`
+  * `1 <= nums[i], divisors[i] <= 10^9`
+
+---
+
+## ☕ Java Solutions
+
+### 💡 Approach 1: Easiest Java Solution!!! — [`Solution2644_FindTheMaximumDivisibilityScore_Approach1.java`](./Solution2644_FindTheMaximumDivisibilityScore_Approach1.java)
+
+#### 📝 Explanation
+
+**Intuition**
+
+<!-- Describe your first thoughts on how to solve this problem. -->
+
+**Approach**
+
+<!-- Describe your approach to solving the problem. -->
+
+**Complexity**
+
+- Time complexity:
+<!-- Add your time complexity here, e.g. $$O(n)$$ -->
+
+- Space complexity:
+<!-- Add your space complexity here, e.g. $$O(n)$$ -->
+
+_Explanation source: [original post](https://leetcode.com/problems/find-the-maximum-divisibility-score/solutions/8557453/)_
+
+```java
+import java.util.*;
+
+public class Solution2644_FindTheMaximumDivisibilityScore_Approach1 {
+    public int maxDivScore(int[] nums, int[] divisors) {
+        int n = nums.length;
+        int m = divisors.length;
+        Arrays.sort(divisors);
+        int maxi = 0;
+        int res = divisors[0];
+        for(int i=0;i<m;i++)
+        {
+            int count=0;
+            for(int j=0;j<n;j++)
+            {
+                if(nums[j]%divisors[i]==0)count++;
+            }
+            if(count > maxi)
+            {
+                maxi = count;
+                res = divisors[i];
+            }
+        }
+        return res;
+    }
+}
+```
+
+### 💡 Approach 2: 💡 CONCISE CODE✅ || 🌟JAVA || 🧑‍💻 BEGINNER FREINDLY — [`Solution2644_FindTheMaximumDivisibilityScore_Approach2.java`](./Solution2644_FindTheMaximumDivisibilityScore_Approach2.java)
+
+```java
+import java.util.*;
+
+public class Solution2644_FindTheMaximumDivisibilityScore_Approach2 {
+    public int maxDivScore(int[] nums, int[] divisors) {
+         int min = 0, ans = Integer.MAX_VALUE;
+
+        for (int i = 0; i < divisors.length; i++) {
+            int count = 0;
+            for (int j = 0; j < nums.length; j++) {
+                if (nums[j] % divisors[i] == 0) {
+                    count++;
+                }
+            }
+            if (count > min || ( count == min && ans > divisors[i]) ) {
+                ans = divisors[i];
+                min = count;
+            }
+        }
+
+        return ans;
+    }
+}
+```
+
+---
+
+## 🧪 Test Classes
+
+JUnit 5 tests generated from the examples in the problem statement (one test class per solution class).
+
+- [`Solution2644_FindTheMaximumDivisibilityScore_Approach1Test.java`](../../../../../../test/java/leetcode/arrays/lc_2644_find_the_maximum_divisibility_score/java/Solution2644_FindTheMaximumDivisibilityScore_Approach1Test.java)
+- [`Solution2644_FindTheMaximumDivisibilityScore_Approach2Test.java`](../../../../../../test/java/leetcode/arrays/lc_2644_find_the_maximum_divisibility_score/java/Solution2644_FindTheMaximumDivisibilityScore_Approach2Test.java)
+
+<div align="right"><a href="#top">⬆️ Back to top</a></div>
+
+---
+
+<div align="center">
+
+### 🚀 Build step by step — consistency beats intensity.
+
+<a href="#top">⬆️ Back to Top</a>
+
+</div>

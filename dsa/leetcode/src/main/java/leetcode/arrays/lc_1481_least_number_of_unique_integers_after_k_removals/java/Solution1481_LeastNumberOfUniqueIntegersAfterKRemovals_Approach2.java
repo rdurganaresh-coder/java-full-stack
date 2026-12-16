@@ -1,0 +1,67 @@
+package leetcode.arrays.lc_1481_least_number_of_unique_integers_after_k_removals.java;
+
+// Problem: Least Number of Unique Integers after K Removals
+// Approach 2/3: Official Editorial #2
+// Source: https://leetcode.com/problems/least-number-of-unique-integers-after-k-removals/
+
+import java.util.*;
+
+/**
+ * [PROBLEM STATEMENT]
+ * #1481 - Least Number of Unique Integers after K Removals (Medium)
+ *
+ * Given an array of integers arr and an integer k. Find the least number of unique integers after removing
+ * exactly k elements.
+ *
+ * Example 1:
+ *
+ * Input: arr = [5,5,4], k = 1
+ * Output: 1
+ * Explanation: Remove the single 4, only 5 is left.
+ *
+ * Example 2:
+ *
+ * Input: arr = [4,3,1,1,3,3,2], k = 3
+ * Output: 2
+ * Explanation: Remove 4, 2 and either one of the two 1s or three 3s. 1 and 3 will be left.
+ *
+ * Constraints:
+ *
+ * - 1 <= arr.length <= 10^5
+ *
+ * - 1 <= arr[i] <= 10^9
+ *
+ * - 0 <= k <= arr.length
+ */
+public class Solution1481_LeastNumberOfUniqueIntegersAfterKRemovals_Approach2 {
+    public int findLeastNumOfUniqueInts(int[] arr, int k) {
+        // Map to track the frequencies of elements
+        Map<Integer, Integer> map = new HashMap<>();
+        for (int i : arr) {
+            map.put(i, map.getOrDefault(i, 0) + 1);
+        }
+
+        // Min heap to track all the frequencies
+        PriorityQueue<Integer> frequencies = new PriorityQueue<>(map.values());
+
+        // Tracking the number of elements removed
+        int elementsRemoved = 0;
+
+        // Traversing all frequencies
+        while (!frequencies.isEmpty()) {
+            // Removing the least frequent element
+            elementsRemoved += frequencies.peek();
+
+            // If the number of elements removed exceeds k, return
+            // the remaining number of unique elements
+            if (elementsRemoved > k) {
+                return frequencies.size();
+            }
+            frequencies.poll();
+        }
+
+        // We have removed all elements, so no unique integers remain
+        // Return 0 in this case
+        return 0;
+    }
+}

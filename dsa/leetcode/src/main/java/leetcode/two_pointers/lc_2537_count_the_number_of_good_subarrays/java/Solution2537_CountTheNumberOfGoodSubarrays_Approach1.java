@@ -1,0 +1,62 @@
+package leetcode.two_pointers.lc_2537_count_the_number_of_good_subarrays.java;
+
+// Problem: Count the Number of Good Subarrays
+// Approach 1/3: Official Editorial #1
+// Source: https://leetcode.com/problems/count-the-number-of-good-subarrays/
+
+import java.util.*;
+
+/**
+ * [PROBLEM STATEMENT]
+ * #2537 - Count the Number of Good Subarrays (Medium)
+ *
+ * Given an integer array nums and an integer k, return the number of good subarrays of nums.
+ *
+ * A subarray arr is good if there are at least k pairs of indices (i, j) such that i < j and arr[i] == arr[j].
+ *
+ * A subarray is a contiguous non-empty sequence of elements within an array.
+ *
+ * Example 1:
+ *
+ * Input: nums = [1,1,1,1,1], k = 10
+ * Output: 1
+ * Explanation: The only good subarray is the array nums itself.
+ *
+ * Example 2:
+ *
+ * Input: nums = [3,1,4,3,2,2,4], k = 2
+ * Output: 4
+ * Explanation: There are 4 different good subarrays:
+ * - [3,1,4,3,2,2] that has 2 pairs.
+ * - [3,1,4,3,2,2,4] that has 3 pairs.
+ * - [1,4,3,2,2,4] that has 2 pairs.
+ * - [4,3,2,2,4] that has 2 pairs.
+ *
+ * Constraints:
+ *
+ * - 1 <= nums.length <= 10^5
+ *
+ * - 1 <= nums[i], k <= 10^9
+ */
+public class Solution2537_CountTheNumberOfGoodSubarrays_Approach1 {
+
+    public long countGood(int[] nums, int k) {
+        int n = nums.length;
+        int same = 0, right = -1;
+        HashMap<Integer, Integer> cnt = new HashMap<>();
+        long ans = 0;
+        for (int left = 0; left < n; ++left) {
+            while (same < k && right + 1 < n) {
+                ++right;
+                same += cnt.getOrDefault(nums[right], 0);
+                cnt.put(nums[right], cnt.getOrDefault(nums[right], 0) + 1);
+            }
+            if (same >= k) {
+                ans += n - right;
+            }
+            cnt.put(nums[left], cnt.get(nums[left]) - 1);
+            same -= cnt.get(nums[left]);
+        }
+        return ans;
+    }
+}

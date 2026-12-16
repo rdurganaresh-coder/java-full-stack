@@ -1,0 +1,160 @@
+package leetcode.matrix.lc_2711_difference_of_number_of_distinct_values_on_diagonals.java;
+
+// Problem: Difference of Number of Distinct Values on Diagonals
+// Approach 2/2: Solution with QUESTION explanation ✅ || Easy for beginners ✅
+// Source: https://leetcode.com/problems/difference-of-number-of-distinct-values-on-diagonals/
+
+import java.util.*;
+
+/**
+ * [PROBLEM STATEMENT]
+ * #2711 - Difference of Number of Distinct Values on Diagonals (Medium)
+ *
+ * Given a 2D grid of size m x n, you should find the matrix answer of size m x n.
+ *
+ * The cell answer[r][c] is calculated by looking at the diagonal values of the cell grid[r][c]:
+ *
+ * - Let leftAbove[r][c] be the number of distinct values on the diagonal to the left and above the cell
+ * grid[r][c] not including the cell grid[r][c] itself.
+ *
+ * - Let rightBelow[r][c] be the number of distinct values on the diagonal to the right and below the cell
+ * grid[r][c], not including the cell grid[r][c] itself.
+ *
+ * - Then answer[r][c] = |leftAbove[r][c] - rightBelow[r][c]|.
+ *
+ * A matrix diagonal is a diagonal line of cells starting from some cell in either the topmost row or
+ * leftmost column and going in the bottom-right direction until the end of the matrix is reached.
+ *
+ * - For example, in the below diagram the diagonal is highlighted using the cell with indices (2, 3)
+ * colored gray:
+ *
+ * - Red-colored cells are left and above the cell.
+ *
+ * - Blue-colored cells are right and below the cell.
+ *
+ * Return the matrix answer.
+ *
+ * Example 1:
+ *
+ * Input: grid = [[1,2,3],[3,1,5],[3,2,1]]
+ *
+ * Output: Output: [[1,1,0],[1,0,1],[0,1,1]]
+ *
+ * Explanation:
+ *
+ * To calculate the answer cells:
+ *
+ * answer |
+ * left-above elements |
+ * leftAbove |
+ * right-below elements |
+ * rightBelow |
+ * |leftAbove - rightBelow| |
+ *
+ * [0][0] |
+ * [] |
+ * 0 |
+ * [grid[1][1], grid[2][2]] |
+ * |{1, 1}| = 1 |
+ * 1 |
+ *
+ * [0][1] |
+ * [] |
+ * 0 |
+ * [grid[1][2]] |
+ * |{5}| = 1 |
+ * 1 |
+ *
+ * [0][2] |
+ * [] |
+ * 0 |
+ * [] |
+ * 0 |
+ * 0 |
+ *
+ * [1][0] |
+ * [] |
+ * 0 |
+ * [grid[2][1]] |
+ * |{2}| = 1 |
+ * 1 |
+ *
+ * [1][1] |
+ * [grid[0][0]] |
+ * |{1}| = 1 |
+ * [grid[2][2]] |
+ * |{1}| = 1 |
+ * 0 |
+ *
+ * [1][2] |
+ * [grid[0][1]] |
+ * |{2}| = 1 |
+ * [] |
+ * 0 |
+ * 1 |
+ *
+ * [2][0] |
+ * [] |
+ * 0 |
+ * [] |
+ * 0 |
+ * 0 |
+ *
+ * [2][1] |
+ * [grid[1][0]] |
+ * |{3}| = 1 |
+ * [] |
+ * 0 |
+ * 1 |
+ *
+ * [2][2] |
+ * [grid[0][0], grid[1][1]] |
+ * |{1, 1}| = 1 |
+ * [] |
+ * 0 |
+ * 1 |
+ *
+ * Example 2:
+ *
+ * Input: grid = [[1]]
+ *
+ * Output: Output: [[0]]
+ *
+ * Constraints:
+ *
+ * - m == grid.length
+ *
+ * - n == grid[i].length
+ *
+ * - 1 <= m, n, grid[i][j] <= 50
+ */
+public class Solution2711_DifferenceOfNumberOfDistinctValuesOnDiagonals_Approach2 {
+    public int[][] differenceOfDistinctValues(int[][] grid) {
+        int m = grid.length , n = grid[0].length;
+        int ans[][] = new int[m][n];
+        int t1 = 0 , t2 = 0;
+
+        for(int i = 0 ; i < m ; i++){
+            for(int j = 0 ; j < n ; j++){        
+                ans[i][j] = Math.abs(funcL(grid, i, j) - funcR(grid, i, j, m, n));
+            }
+        }
+        return ans;
+    }
+    private int funcL(int[][] grid , int i , int j){
+        HashSet<Integer> set = new HashSet<>();
+        int t1 = i-1, t2 = j-1;
+        while(t1 >= 0 && t2 >=0){
+            set.add(grid[t1--][t2--]);
+        }
+        return set.size();
+    }
+    private int funcR(int[][] grid , int i , int j , int m , int n){
+        HashSet<Integer> set = new HashSet<>();
+        int t1 = i+1, t2 = j+1;
+        while(t1 < m && t2 < n){
+            set.add(grid[t1++][t2++]);
+        }
+        return set.size();
+    }
+}

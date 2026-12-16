@@ -1,0 +1,20 @@
+MISSING / FAILED problems: 0 failed, 2 partial
+Sheet: GeeksForgeeksUpdated.xlsx
+======================================================================
+
+--- FAILED (nothing saved) ---
+
+(none)
+
+
+--- PARTIAL (saved, but something is missing) ---
+
+1. [#4] Data Structure N Elements O1 Operations
+   Folder: arrays/gfg_0004_data_structure_n_elements_o1_operations
+   URL:    https://www.geeksforgeeks.org/data-structure-n-elements-o1-operations/
+   - No Input/Output examples found in the problem statement (tests have no cases)
+
+2. [#5] A Permutation Where Each Element Indicates Either Number Of Elements Before Or After It
+   Folder: arrays/gfg_0005_a_permutation_where_each_element_indicates_either_number_of_elements_before_or_after_it
+   URL:    https://www.geeksforgeeks.org/a-permutation-where-each-element-indicates-either-number-of-elements-before-or-after-it/
+   - No Python solution found on page

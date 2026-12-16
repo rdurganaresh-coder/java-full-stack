@@ -1,0 +1,60 @@
+package leetcode.strings.lc_2027_minimum_moves_to_convert_string.java;
+
+// Problem: Minimum Moves to Convert String
+// Approach 2/3: EASY JAVA SOLUTION O(n) time complexity!!!!
+// Source: https://leetcode.com/problems/minimum-moves-to-convert-string/
+
+import java.util.*;
+
+/**
+ * [PROBLEM STATEMENT]
+ * #2027 - Minimum Moves to Convert String (Easy)
+ *
+ * You are given a string s consisting of n characters which are either 'X' or 'O'.
+ *
+ * A move is defined as selecting three consecutive characters of s and converting them to 'O'. Note that if
+ * a move is applied to the character 'O', it will stay the same.
+ *
+ * Return the minimum number of moves required so that all the characters of s are converted to 'O'.
+ *
+ * Example 1:
+ *
+ * Input: s = "XXX"
+ * Output: 1
+ * Explanation: XXX -> OOO
+ * We select all the 3 characters and convert them in one move.
+ *
+ * Example 2:
+ *
+ * Input: s = "XXOX"
+ * Output: 2
+ * Explanation: XXOX -> OOOX -> OOOO
+ * We select the first 3 characters in the first move, and convert them to 'O'.
+ * Then we select the last 3 characters and convert them so that the final string contains all 'O's.
+ *
+ * Example 3:
+ *
+ * Input: s = "OOOO"
+ * Output: 0
+ * Explanation: There are no 'X's in s to convert.
+ *
+ * Constraints:
+ *
+ * - 3 <= s.length <= 1000
+ *
+ * - s[i] is either 'X' or 'O'.
+ */
+public class Solution2027_MinimumMovesToConvertString_Approach2 {
+    public int minimumMoves(String s) {
+        int i=0, step=0;
+        while(i<s.length()){
+            if(s.charAt(i)=='X'){
+                i+=3;
+                step++;
+            }else
+                i++;
+            }
+        
+        return step;
+        }
+    }

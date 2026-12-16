@@ -1,0 +1,179 @@
+[← Back to Sliding Window & Two Pointers](../../README.md)
+
+# 🧩 #2134 — Minimum Swaps to Group All 1's Together II (Python)
+
+## 📖 Problem Statement
+
+A **swap** is defined as taking two **distinct** positions in an array and swapping the values in them.
+
+A **circular** array is defined as an array where we consider the **first** element and the **last** element to be **adjacent**.
+
+Given a **binary** **circular** array `nums`, return _the minimum number of swaps required to group all_`1` _'s present in the array together at**any location**_.
+
+**Example 1:**
+    
+    
+    **Input:** nums = [0,1,0,1,1,0,0]
+    **Output:** 1
+    **Explanation:** Here are a few of the ways to group all the 1's together:
+    [0,_0_ ,_1_ ,1,1,0,0] using 1 swap.
+    [0,1,_1_ ,1,_0_ ,0,0] using 1 swap.
+    [1,1,0,0,0,0,1] using 2 swaps (using the circular property of the array).
+    There is no way to group all 1's together with 0 swaps.
+    Thus, the minimum number of swaps required is 1.
+    
+
+**Example 2:**
+    
+    
+    **Input:** nums = [0,1,1,1,0,0,1,1,0]
+    **Output:** 2
+    **Explanation:** Here are a few of the ways to group all the 1's together:
+    [1,1,1,0,0,0,0,1,1] using 2 swaps (using the circular property of the array).
+    [1,1,1,1,1,0,0,0,0] using 2 swaps.
+    There is no way to group all 1's together with 0 or 1 swaps.
+    Thus, the minimum number of swaps required is 2.
+    
+
+**Example 3:**
+    
+    
+    **Input:** nums = [1,1,0,0,1]
+    **Output:** 0
+    **Explanation:** All the 1's are already grouped together due to the circular property of the array.
+    Thus, the minimum number of swaps required is 0.
+    
+
+**Constraints:**
+
+  * `1 <= nums.length <= 10^5`
+  * `nums[i]` is either `0` or `1`.
+
+---
+
+## 🐍 Python Solutions
+
+**Python tests:** [`Solution2134_MinimumSwapsToGroupAll1STogetherIi_Approach1_test.py`](../../../../../../test/python/two_pointers/lc_2134_minimum_swaps_to_group_all_1_s_together_ii/Solution2134_MinimumSwapsToGroupAll1STogetherIi_Approach1_test.py) · [`Solution2134_MinimumSwapsToGroupAll1STogetherIi_Approach2_test.py`](../../../../../../test/python/two_pointers/lc_2134_minimum_swaps_to_group_all_1_s_together_ii/Solution2134_MinimumSwapsToGroupAll1STogetherIi_Approach2_test.py) · [`Solution2134_MinimumSwapsToGroupAll1STogetherIi_Approach3_test.py`](../../../../../../test/python/two_pointers/lc_2134_minimum_swaps_to_group_all_1_s_together_ii/Solution2134_MinimumSwapsToGroupAll1STogetherIi_Approach3_test.py)
+
+### 🐍 Python 1: Official Editorial #1 — [`Solution2134_MinimumSwapsToGroupAll1STogetherIi_Approach1.py`](./Solution2134_MinimumSwapsToGroupAll1STogetherIi_Approach1.py)
+
+```python
+class Solution2134_MinimumSwapsToGroupAll1STogetherIi_Approach1:
+    def minSwaps(self, nums: List[int]) -> int:
+        op1 = self.min_swaps_helper(nums, 0)  # Grouping all 0s together
+        op2 = self.min_swaps_helper(nums, 1)  # Grouping all 1s together
+        return min(op1, op2)
+
+    def min_swaps_helper(self, data: List[int], val: int) -> int:
+        length = len(data)
+        right_suffix_sum = [0] * (length + 1)
+
+        # Construct the suffix sum array for counting opposite values
+        # (val ^ 1)
+        for i in range(length - 1, -1, -1):
+            right_suffix_sum[i] = right_suffix_sum[i + 1]
+            if data[i] == (val ^ 1):
+                right_suffix_sum[i] += 1
+
+        # Total zeros in the array if `val` is 1 (or vice versa)
+        total_swaps_needed = right_suffix_sum[0]
+        # Track current number of required swaps in the current segment
+        current_swap_count = 0
+        minimum_swaps = (
+            total_swaps_needed - right_suffix_sum[length - total_swaps_needed]
+        )
+
+        # Iterate to find the minimum swaps by sliding
+        # the potential block of grouped `val`
+        for i in range(total_swaps_needed):
+            if data[i] == (val ^ 1):
+                current_swap_count += 1
+            remaining = total_swaps_needed - i - 1
+            required_swaps = ((i + 1) - current_swap_count) + (
+                remaining - right_suffix_sum[length - remaining]
+            )
+            minimum_swaps = min(minimum_swaps, required_swaps)
+        return minimum_swaps
+```
+
+### 🐍 Python 2: Official Editorial #2 — [`Solution2134_MinimumSwapsToGroupAll1STogetherIi_Approach2.py`](./Solution2134_MinimumSwapsToGroupAll1STogetherIi_Approach2.py)
+
+```python
+class Solution2134_MinimumSwapsToGroupAll1STogetherIi_Approach2:
+    def minSwaps(self, nums: List[int]) -> int:
+        # Calculate the minimum swaps needed to group all 1s or all 0s together
+        op1 = self.min_swaps_helper(nums, 0)  # Grouping all 0s together
+        op2 = self.min_swaps_helper(nums, 1)  # Grouping all 1s together
+        return min(op1, op2)
+
+    def min_swaps_helper(self, data: List[int], val: int) -> int:
+        length = len(data)
+        total_val_count = 0
+
+        # Count the total number of `val` in the array
+        for i in range(length - 1, -1, -1):
+            if data[i] == val:
+                total_val_count += 1
+
+        # If there is no `val` or the array is full of `val`, no swaps are needed
+        if total_val_count == 0 or total_val_count == length:
+            return 0
+
+        start = 0
+        end = 0
+        max_val_in_window = 0
+        current_val_in_window = 0
+
+        # Initial window setup: count the number of `val` in the first window of size `total_val_count`
+        while end < total_val_count:
+            if data[end] == val:
+                current_val_in_window += 1
+            end += 1
+        max_val_in_window = max(max_val_in_window, current_val_in_window)
+
+        # Slide the window across the array to find the maximum number of `val` in any window
+        while end < length:
+            if data[start] == val:
+                current_val_in_window -= 1
+            start += 1
+            if data[end] == val:
+                current_val_in_window += 1
+            end += 1
+            max_val_in_window = max(max_val_in_window, current_val_in_window)
+
+        # Minimum swaps are the total `val` minus the maximum found in any window
+        return total_val_count - max_val_in_window
+```
+
+### 🐍 Python 3: Official Editorial #3 — [`Solution2134_MinimumSwapsToGroupAll1STogetherIi_Approach3.py`](./Solution2134_MinimumSwapsToGroupAll1STogetherIi_Approach3.py)
+
+```python
+class Solution2134_MinimumSwapsToGroupAll1STogetherIi_Approach3:
+    def minSwaps(self, nums: List[int]) -> int:
+        # Initialize minimum swaps to a large value
+        minimum_swaps = float("inf")
+
+        # Calculate the total number of 1s in the array
+        total_ones = sum(nums)
+
+        # Initialize the count of 1s in the current window
+        ones_count = nums[0]
+        end = 0
+
+        # Slide the window across the array
+        for start in range(len(nums)):
+            # Adjust ones_count by removing the element that
+            # is sliding out of the window
+            if start != 0:
+                ones_count -= nums[start - 1]
+
+            # Expand the window to the right until it reaches the desired size
+            while end - start + 1 < total_ones:
+                end += 1
+                ones_count += nums[end % len(nums)]
+
+            # Update the minimum number of swaps needed
+            minimum_swaps = min(minimum_swaps, total_ones - ones_count)
+
+        return minimum_swaps
+```

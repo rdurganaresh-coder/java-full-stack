@@ -1,0 +1,15 @@
+MISSING / FAILED problems: 1 failed, 0 partial
+Sheet: GeeksForgeeksUpdated.xlsx
+======================================================================
+
+--- FAILED (nothing saved) ---
+
+1. [#1852] Add Two Bit Strings
+   Folder: bit_magic/gfg_1852_add_two_bit_strings
+   URL:    https://www.geeksforgeeks.org/add-two-bit-strings/
+   - No Java or Python code found on page
+
+
+--- PARTIAL (saved, but something is missing) ---
+
+(none)

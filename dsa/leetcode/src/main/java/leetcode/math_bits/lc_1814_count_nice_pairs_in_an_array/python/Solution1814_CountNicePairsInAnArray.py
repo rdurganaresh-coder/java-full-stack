@@ -1,0 +1,32 @@
+# Problem: Count Nice Pairs in an Array
+# Approach: Official Editorial #1
+# Source: https://leetcode.com/problems/count-nice-pairs-in-an-array/
+
+from __future__ import annotations
+import bisect, collections, functools, heapq, itertools, math
+from collections import Counter, defaultdict, deque
+from typing import *
+
+
+class Solution1814_CountNicePairsInAnArray:
+    def countNicePairs(self, nums: List[int]) -> int:
+        def rev(num):
+            result = 0
+            while num:
+                result = result * 10 + num % 10
+                num //= 10
+
+            return result
+
+        arr = []
+        for i in range(len(nums)):
+            arr.append(nums[i] - rev(nums[i]))
+
+        dic = defaultdict(int)
+        ans = 0
+        MOD = 10 ** 9 + 7
+        for num in arr:
+            ans = (ans + dic[num]) % MOD
+            dic[num] += 1
+
+        return ans

@@ -1,0 +1,53 @@
+package leetcode.trees.lc_0776_split_bst.java;
+
+// Problem: Split BST
+// Approach 2/3: Official Editorial #2
+// Source: https://leetcode.com/problems/split-bst/
+
+import java.util.*;
+
+public class Solution0776_SplitBst_Approach2 {
+
+    public TreeNode[] splitBST(TreeNode root, int target) {
+        // Array to store the two split trees
+        TreeNode[] ans = new TreeNode[2];
+
+        // If the root is null, return the empty array
+        if (root == null) {
+            return ans;
+        }
+
+        // Stack to traverse the tree and find the split point
+        Stack<TreeNode> stack = new Stack<>();
+
+        // Find the node with the value closest to the target
+        while (root != null) {
+            stack.push(root);
+            if (root.val > target) {
+                root = root.left;
+            } else {
+                root = root.right;
+            }
+        }
+
+        // Process nodes in reverse order from the stack to perform the split
+        while (!stack.isEmpty()) {
+            TreeNode curr = stack.pop();
+            if (curr.val > target) {
+                // Assign current node's left child to the subtree
+                // containing nodes greater than the target
+                curr.left = ans[1];
+                // current node becomes the new root of this subtree
+                ans[1] = curr;
+            } else {
+                // Assign current node's right child to the subtree
+                // containing nodes smaller than the target
+                curr.right = ans[0];
+                // current node becomes the new root of this subtree
+                ans[0] = curr;
+            }
+        }
+
+        return ans;
+    }
+}

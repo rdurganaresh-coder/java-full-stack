@@ -1,0 +1,30 @@
+# Problem: Image Overlap
+# Approach: ᯓ★ Just Count the Shifts ⚡︎ • Explanation with Images!✈︎
+# Source: https://leetcode.com/problems/image-overlap/
+
+from __future__ import annotations
+import bisect, collections, functools, heapq, itertools, math
+from collections import Counter, defaultdict, deque
+from typing import *
+
+
+class Solution0835_ImageOverlap_Approach2:
+    def largestOverlap(self, img1, img2):
+        n = len(img1)
+
+        ones1 = [(r, c) for r in range(n) for c in range(n) if img1[r][c] == 1]
+        ones2 = [(r, c) for r in range(n) for c in range(n) if img2[r][c] == 1]
+
+        frequency = {}
+        maxOverlap = 0
+
+        for r1, c1 in ones1:
+            for r2, c2 in ones2:
+                dr = r1 - r2
+                dc = c1 - c2
+
+                key = (dr, dc)
+                frequency[key] = frequency.get(key, 0) + 1
+                maxOverlap = max(maxOverlap, frequency[key])
+
+        return maxOverlap

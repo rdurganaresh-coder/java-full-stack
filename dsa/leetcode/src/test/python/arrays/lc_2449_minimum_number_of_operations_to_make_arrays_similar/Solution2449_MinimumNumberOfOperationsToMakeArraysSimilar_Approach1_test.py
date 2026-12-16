@@ -1,0 +1,20 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / '../../../../main/java/leetcode/arrays/lc_2449_minimum_number_of_operations_to_make_arrays_similar/python'))
+
+import pytest
+
+from Solution2449_MinimumNumberOfOperationsToMakeArraysSimilar_Approach1 import Solution2449_MinimumNumberOfOperationsToMakeArraysSimilar_Approach1
+
+
+def test_example1():
+    assert Solution2449_MinimumNumberOfOperationsToMakeArraysSimilar_Approach1().makeSimilar([8, 12, 6], [2, 14, 10]) == 2
+
+
+def test_example2():
+    assert Solution2449_MinimumNumberOfOperationsToMakeArraysSimilar_Approach1().makeSimilar([1, 2, 5], [4, 1, 3]) == 1
+
+
+def test_example3():
+    assert Solution2449_MinimumNumberOfOperationsToMakeArraysSimilar_Approach1().makeSimilar([1, 1, 1, 1, 1], [1, 1, 1, 1, 1]) == 0

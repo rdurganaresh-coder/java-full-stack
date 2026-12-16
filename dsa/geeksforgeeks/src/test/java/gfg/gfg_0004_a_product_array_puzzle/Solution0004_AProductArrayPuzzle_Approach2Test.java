@@ -1,0 +1,25 @@
+package gfg.gfg_0004_a_product_array_puzzle;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
+
+import java.util.*;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Unit tests for {@link Solution0004_AProductArrayPuzzle_Approach2}.
+ * Problem: A Product Array Puzzle - https://www.geeksforgeeks.org/a-product-array-puzzle/
+ *
+ * Test cases are generated from the examples in the problem statement.
+ */
+class Solution0004_AProductArrayPuzzle_Approach2Test {
+
+    @Test
+    @Disabled("No runnable example could be derived - add test cases manually")
+    void addMoreCases() {
+        // Method under test: int[] productExceptSelf(int[] arr)
+        // TODO: translate the example(s) above into assertions
+    }
+}

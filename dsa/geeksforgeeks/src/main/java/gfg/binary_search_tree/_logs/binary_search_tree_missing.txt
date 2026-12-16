@@ -1,0 +1,18 @@
+MISSING / FAILED problems: 1 failed, 1 partial
+Sheet: GeeksForgeeksUpdated.xlsx
+======================================================================
+
+--- FAILED (nothing saved) ---
+
+1. [#1755] Advantages Of Bst Over Hash Table
+   Folder: binary_search_tree/gfg_1755_advantages_of_bst_over_hash_table
+   URL:    https://www.geeksforgeeks.org/advantages-of-bst-over-hash-table/
+   - No Java or Python code found on page
+
+
+--- PARTIAL (saved, but something is missing) ---
+
+1. [#1757] Binary Search Tree Insert Parent Pointer
+   Folder: binary_search_tree/gfg_1757_binary_search_tree_insert_parent_pointer
+   URL:    https://www.geeksforgeeks.org/binary-search-tree-insert-parent-pointer/
+   - No Input/Output examples found in the problem statement (tests have no cases)

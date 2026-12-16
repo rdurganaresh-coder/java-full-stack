@@ -1,0 +1,78 @@
+SHEET ROWS NOT PROCESSED: 25
+Sheet: GeeksForgeeksUpdated.xlsx
+======================================================================
+
+1. line 8: duplicate URL (sheet Combinatorial)
+   Combinational Sum -> https://www.geeksforgeeks.org/combinational-sum/
+
+2. line 9: duplicate URL (sheet Combinatorial)
+   Combinations from n arrays picking one element from each array -> https://www.geeksforgeeks.org/combinations-from-n-arrays-picking-one-element-from-each-array/
+
+3. line 20: duplicate URL (sheet Combinatorial)
+   Count number of triplets with product equal to given number with duplicates allowed -> https://www.geeksforgeeks.org/count-number-of-triplets-with-product-equal-to-given-number-with-duplicates-allowed/
+
+4. line 25: duplicate URL (sheet Combinatorial)
+   Count of subsequences having maximum distinct elements -> https://www.geeksforgeeks.org/count-subsequences-maximum-distinct-elements/
+
+5. line 27: duplicate URL (sheet Combinatorial)
+   Count pairs with Bitwise AND as ODD number -> https://www.geeksforgeeks.org/count-pairs-with-bitwise-and-as-odd-number/
+
+6. line 30: duplicate URL (sheet Combinatorial)
+   Count unique subsequences of length K -> https://www.geeksforgeeks.org/count-unique-subsequences-of-length-k/
+
+7. line 34: duplicate URL (sheet Combinatorial)
+   Count ways to form minimum product triplets -> https://www.geeksforgeeks.org/count-ways-form-minimum-product-triplets/
+
+8. line 38: duplicate URL (sheet Combinatorial)
+   Counting sets of 1s and 0s in a binary matrix -> https://www.geeksforgeeks.org/counting-sets-of-1s-and-0s-in-a-binary-matrix/
+
+9. line 44: duplicate URL (sheet Combinatorial)
+   Dividing an array into two halves of same sum -> https://www.geeksforgeeks.org/dividing-array-two-halves-sum/
+
+10. line 48: duplicate URL (sheet Combinatorial)
+   Find all distinct subsets of a given set -> https://www.geeksforgeeks.org/find-distinct-subsets-given-set/
+
+11. line 59: duplicate URL (sheet Combinatorial)
+   Inclusion Exclusion principle and programming applications -> https://www.geeksforgeeks.org/inclusion-exclusion-principle-and-programming-applications/
+
+12. line 60: duplicate URL (sheet Combinatorial)
+   Inverse Permutation -> https://www.geeksforgeeks.org/inverse-permutation/
+
+13. line 63: duplicate URL (sheet Combinatorial)
+   Largest permutation after at most k swaps -> https://www.geeksforgeeks.org/largest-permutation-k-swaps/
+
+14. line 68: duplicate URL (sheet Combinatorial)
+   Lexicographically smallest permutation with distinct elements using minimum replacements -> https://www.geeksforgeeks.org/lexicographically-smallest-permutation-distinct-elements-using-minimum-replacements/
+
+15. line 80: duplicate URL (sheet Combinatorial)
+   Number of Reflexive Relations  on a Set -> https://www.geeksforgeeks.org/number-reflexive-relations-set/
+
+16. line 82: duplicate URL (sheet Combinatorial)
+   Number of arrays of size N whose elements are positive integers and sum is K -> https://www.geeksforgeeks.org/number-arrays-size-n-whose-elements-positive-integers-sum-k/
+
+17. line 89: duplicate URL (sheet Combinatorial)
+   Number of permutations such that sum of elements at odd index and even index are equal -> https://www.geeksforgeeks.org/number-of-permutations-such-that-sum-of-elements-at-odd-index-and-even-index-are-equal/
+
+18. line 97: duplicate URL (sheet Combinatorial)
+   Number of ways to merge two arrays such retaining order -> https://www.geeksforgeeks.org/number-ways-merge-two-arrays-retaining-order/
+
+19. line 108: duplicate URL (sheet Combinatorial)
+   Print all subsets of given size of a set -> https://www.geeksforgeeks.org/print-subsets-given-size-set/
+
+20. line 109: duplicate URL (sheet Combinatorial)
+   Print all the combinations of N elements by changing sign such that their sum is divisible by M -> https://www.geeksforgeeks.org/print-all-the-combinations-of-n-elements-by-changing-sign-such-that-their-sum-is-divisible-by-m/
+
+21. line 124: duplicate URL (sheet Combinatorial)
+   Sum of all numbers that can be formed with permutations of n digits -> https://www.geeksforgeeks.org/sum-numbers-can-formed-permutations-n-digits/
+
+22. line 130: duplicate URL (sheet Combinatorial)
+   Ways of filling matrix such that product of all rows and all columns are equal to unity -> https://www.geeksforgeeks.org/ways-filling-matrix-product-rows-columns-equal-unity/
+
+23. line 134: duplicate URL (sheet Combinatorial)
+   Ways to represent a number as a sum of 1’s and 2’s -> https://www.geeksforgeeks.org/ways-to-represent-a-number-as-a-sum-of-1s-and-2s/
+
+24. line 136: duplicate URL (sheet Combinatorial)
+   Ways to sum to N using array elements with repetition allowed -> https://www.geeksforgeeks.org/ways-sum-n-using-array-elements-repetition-allowed/
+
+25. line 137: duplicate URL (sheet Combinatorial)
+   Write a  program to print all permutations of a given string -> https://www.geeksforgeeks.org/write-a-c-program-to-print-all-permutations-of-a-given-string/

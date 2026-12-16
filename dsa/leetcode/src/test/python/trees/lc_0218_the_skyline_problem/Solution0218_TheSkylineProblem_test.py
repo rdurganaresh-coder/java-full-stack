@@ -1,0 +1,16 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / '../../../../main/java/leetcode/trees/lc_0218_the_skyline_problem/python'))
+
+import pytest
+
+from Solution0218_TheSkylineProblem import Solution0218_TheSkylineProblem
+
+
+def test_example1():
+    assert Solution0218_TheSkylineProblem().getSkyline([[2, 9, 10], [3, 7, 15], [5, 12, 12], [15, 20, 10], [19, 24, 8]]) == [[2, 10], [3, 15], [7, 12], [12, 0], [15, 10], [20, 8], [24, 0]]
+
+
+def test_example2():
+    assert Solution0218_TheSkylineProblem().getSkyline([[0, 2, 3], [2, 5, 3]]) == [[0, 3], [5, 0]]

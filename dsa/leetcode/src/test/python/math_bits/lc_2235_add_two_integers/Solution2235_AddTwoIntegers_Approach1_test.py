@@ -1,0 +1,16 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / '../../../../main/java/leetcode/math_bits/lc_2235_add_two_integers/python'))
+
+import pytest
+
+from Solution2235_AddTwoIntegers_Approach1 import Solution2235_AddTwoIntegers_Approach1
+
+
+def test_example1():
+    assert Solution2235_AddTwoIntegers_Approach1().sum(12, 5) == 17
+
+
+def test_example2():
+    assert Solution2235_AddTwoIntegers_Approach1().sum(-10, 4) == -6

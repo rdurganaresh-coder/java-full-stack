@@ -1,0 +1,25 @@
+package solutions.arrays.data-structure-n-elements-o1-operations.java;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
+
+import java.util.*;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Unit tests for {@link Solution002_ViewOnGfg}.
+ * Problem: View on GFG - https://www.geeksforgeeks.org/data-structure-n-elements-o1-operations/
+ *
+ * Test cases are generated from the examples in the problem statement.
+ */
+class Solution002_ViewOnGfgTest {
+
+    @Test
+    @Disabled("No runnable example could be derived - add test cases manually")
+    void addMoreCases() {
+        // Could not detect the entry method automatically.
+        // TODO: translate the example(s) above into assertions
+    }
+}

@@ -1,0 +1,33 @@
+MISSING / FAILED problems: 3 failed, 2 partial
+Sheet: GeeksForgeeksUpdated.xlsx
+======================================================================
+
+--- FAILED (nothing saved) ---
+
+1. [#1469] Aa Trees Set 1 Introduction
+   Folder: advanced_data_structure/gfg_1469_aa_trees_set_1_introduction
+   URL:    https://www.geeksforgeeks.org/aa-trees-set-1-introduction/
+   - No Java or Python code found on page
+
+2. [#1472] Advantages Trie Data Structure
+   Folder: advanced_data_structure/gfg_1472_advantages_trie_data_structure
+   URL:    https://www.geeksforgeeks.org/advantages-trie-data-structure/
+   - No Java or Python code found on page
+
+3. [#1473] Agents Artificial Intelligence
+   Folder: advanced_data_structure/gfg_1473_agents_artificial_intelligence
+   URL:    https://www.geeksforgeeks.org/agents-artificial-intelligence/
+   - No Java or Python code found on page
+
+
+--- PARTIAL (saved, but something is missing) ---
+
+1. [#1470] Avl Tree Set 1 Insertion
+   Folder: advanced_data_structure/gfg_1470_avl_tree_set_1_insertion
+   URL:    https://www.geeksforgeeks.org/avl-tree-set-1-insertion/
+   - No Input/Output examples found in the problem statement (tests have no cases)
+
+2. [#1471] Avl Tree Set 2 Deletion
+   Folder: advanced_data_structure/gfg_1471_avl_tree_set_2_deletion
+   URL:    https://www.geeksforgeeks.org/avl-tree-set-2-deletion/
+   - No Input/Output examples found in the problem statement (tests have no cases)

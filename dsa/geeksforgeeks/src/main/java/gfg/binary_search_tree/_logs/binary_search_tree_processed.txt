@@ -1,0 +1,17 @@
+PROCESSED OK: 3 new, 0 already existed
+Sheet: GeeksForgeeksUpdated.xlsx
+======================================================================
+
+1. [#1753] A Program To Check If A Binary Tree Is Bst Or Not
+   Folder: binary_search_tree/gfg_1753_a_program_to_check_if_a_binary_tree_is_bst_or_not
+   URL:    https://www.geeksforgeeks.org/a-program-to-check-if-a-binary-tree-is-bst-or-not/
+
+2. [#1754] Add Greater Values Every Node Given Bst
+   Folder: binary_search_tree/gfg_1754_add_greater_values_every_node_given_bst
+   URL:    https://www.geeksforgeeks.org/add-greater-values-every-node-given-bst/
+
+3. [#1756] Bst Tree Sum Smaller Keys
+   Folder: binary_search_tree/gfg_1756_bst_tree_sum_smaller_keys
+   URL:    https://www.geeksforgeeks.org/bst-tree-sum-smaller-keys/
+
+--- already existed (skipped) ---

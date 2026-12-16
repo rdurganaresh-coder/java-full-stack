@@ -1,0 +1,20 @@
+MISSING / FAILED problems: 2 failed, 0 partial
+Sheet: GeeksForgeeksUpdated.xlsx
+======================================================================
+
+--- FAILED (nothing saved) ---
+
+1. [#2156] Permutations String Using Iteration
+   Folder: combinatorial/gfg_2156_permutations_string_using_iteration
+   URL:    https://www.geeksforgeeks.org/permutations-string-using-iteration/
+   - No Java or Python code found on page
+
+2. [#2158] C Program Calculate Value Npr
+   Folder: combinatorial/gfg_2158_c_program_calculate_value_npr
+   URL:    https://www.geeksforgeeks.org/c-program-calculate-value-npr/
+   - No Java or Python code found on page
+
+
+--- PARTIAL (saved, but something is missing) ---
+
+(none)

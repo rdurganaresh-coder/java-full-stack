@@ -1,0 +1,53 @@
+package leetcode.arrays.lc_1785_minimum_elements_to_add_to_form_a_given_sum.java;
+
+// Problem: Minimum Elements to Add to Form a Given Sum
+// Approach 1/3: Minimum Elements to Reach Goal | Simple Math Approach
+// Source: https://leetcode.com/problems/minimum-elements-to-add-to-form-a-given-sum/
+
+import java.util.*;
+
+/**
+ * [PROBLEM STATEMENT]
+ * #1785 - Minimum Elements to Add to Form a Given Sum (Medium)
+ *
+ * You are given an integer array nums and two integers limit and goal. The array nums has an interesting
+ * property that abs(nums[i]) <= limit.
+ *
+ * Return the minimum number of elements you need to add to make the sum of the array equal to goal. The
+ * array must maintain its property that abs(nums[i]) <= limit.
+ *
+ * Note that abs(x) equals x if x >= 0, and -x otherwise.
+ *
+ * Example 1:
+ *
+ * Input: nums = [1,-1,1], limit = 3, goal = -4
+ * Output: 2
+ * Explanation: You can add -2 and -3, then the sum of the array will be 1 - 1 + 1 - 2 - 3 = -4.
+ *
+ * Example 2:
+ *
+ * Input: nums = [1,-10,9,1], limit = 100, goal = 0
+ * Output: 1
+ *
+ * Constraints:
+ *
+ * - 1 <= nums.length <= 10^5
+ *
+ * - 1 <= limit <= 10^6
+ *
+ * - -limit <= nums[i] <= limit
+ *
+ * - -10^9 <= goal <= 10^9
+ */
+public class Solution1785_MinimumElementsToAddToFormAGivenSum_Approach1 {
+    public int minElements(int[] nums, int limit, int goal) {
+        int n = nums.length;
+        long sum = 0;
+        long diff = 0;
+        for(int i=0;i<n;i++){
+            sum += nums[i];
+        }
+        diff = Math.abs(goal-sum);
+        return (int) ((diff+limit-1)/limit);
+    }
+}

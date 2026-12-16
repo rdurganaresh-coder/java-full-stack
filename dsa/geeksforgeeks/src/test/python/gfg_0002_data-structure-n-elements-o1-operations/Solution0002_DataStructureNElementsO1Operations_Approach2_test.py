@@ -1,0 +1,13 @@
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / '../../../main/java/gfg/gfg_0002_data-structure-n-elements-o1-operations/python'))
+
+import Solution0002_DataStructureNElementsO1Operations_Approach2
+
+
+@pytest.mark.skip(reason="Write this case by hand: no runnable example could be generated")
+def test_add_cases():
+    pass

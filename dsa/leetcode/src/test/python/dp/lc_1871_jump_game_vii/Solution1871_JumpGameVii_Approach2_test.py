@@ -1,0 +1,16 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / '../../../../main/java/leetcode/dp/lc_1871_jump_game_vii/python'))
+
+import pytest
+
+from Solution1871_JumpGameVii_Approach2 import Solution1871_JumpGameVii_Approach2
+
+
+def test_example1():
+    assert Solution1871_JumpGameVii_Approach2().canReach('011010', 2, 3) == True
+
+
+def test_example2():
+    assert Solution1871_JumpGameVii_Approach2().canReach('01101110', 2, 3) == False

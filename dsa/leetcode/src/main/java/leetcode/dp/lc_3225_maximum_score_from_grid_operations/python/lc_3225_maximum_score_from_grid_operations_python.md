@@ -1,0 +1,239 @@
+[← Back to Dynamic Programming](../../README.md)
+
+# 🧩 #3225 — Maximum Score From Grid Operations (Python)
+
+## 📖 Problem Statement
+
+You are given a 2D matrix `grid` of size `n x n`. Initially, all cells of the grid are colored white. In one operation, you can select any cell of indices `(i, j)`, and color black all the cells of the `j^th` column starting from the top row down to the `i^th` row.
+
+The grid score is the sum of all `grid[i][j]` such that cell `(i, j)` is white and it has a horizontally adjacent black cell.
+
+Return the **maximum** score that can be achieved after some number of operations.
+
+**Example 1:**
+
+**Input:** grid = [[0,0,0,0,0],[0,0,3,0,0],[0,1,0,0,0],[5,0,0,3,0],[0,0,0,0,2]]
+
+**Output:** 11
+
+**Explanation:**
+
+![](../java/images/lc_3225_maximum_score_from_grid_operations_img1.png)
+
+In the first operation, we color all cells in column 1 down to row 3, and in the second operation, we color all cells in column 4 down to the last row. The score of the resulting grid is `grid[3][0] + grid[1][2] + grid[3][3]` which is equal to 11.
+
+**Example 2:**
+
+**Input:** grid = [[10,9,0,0,15],[7,1,0,8,0],[5,20,0,11,0],[0,0,0,1,2],[8,12,1,10,3]]
+
+**Output:** 94
+
+**Explanation:**
+
+![](../java/images/lc_3225_maximum_score_from_grid_operations_img2.png)
+
+We perform operations on 1, 2, and 3 down to rows 1, 4, and 0, respectively. The score of the resulting grid is `grid[0][0] + grid[1][0] + grid[2][1] + grid[4][1] + grid[1][3] + grid[2][3] + grid[3][3] + grid[4][3] + grid[0][4]` which is equal to 94.
+
+**Constraints:**
+
+  * `1 <= n == grid.length <= 100`
+  * `n == grid[i].length`
+  * `0 <= grid[i][j] <= 10^9`
+
+---
+
+## 🐍 Python Solutions
+
+**Python tests:** [`Solution3225_MaximumScoreFromGridOperations_Approach1_test.py`](../../../../../../test/python/dp/lc_3225_maximum_score_from_grid_operations/Solution3225_MaximumScoreFromGridOperations_Approach1_test.py) · [`Solution3225_MaximumScoreFromGridOperations_Approach2_test.py`](../../../../../../test/python/dp/lc_3225_maximum_score_from_grid_operations/Solution3225_MaximumScoreFromGridOperations_Approach2_test.py) · [`Solution3225_MaximumScoreFromGridOperations_Approach3_test.py`](../../../../../../test/python/dp/lc_3225_maximum_score_from_grid_operations/Solution3225_MaximumScoreFromGridOperations_Approach3_test.py)
+
+### 🐍 Python 1: Official Editorial #1 — [`Solution3225_MaximumScoreFromGridOperations_Approach1.py`](./Solution3225_MaximumScoreFromGridOperations_Approach1.py)
+
+```python
+class Solution3225_MaximumScoreFromGridOperations_Approach1:
+    def maximumScore(self, grid: List[List[int]]) -> int:
+        n = len(grid[0])
+        if n == 1:
+            return 0
+
+        dp = [[[0] * (n + 1) for _ in range(n + 1)] for _ in range(n)]
+        prev_max = [[0] * (n + 1) for _ in range(n + 1)]
+        prev_suffix_max = [[0] * (n + 1) for _ in range(n + 1)]
+        col_sum = [[0] * (n + 1) for _ in range(n)]
+
+        for c in range(n):
+            for r in range(1, n + 1):
+                col_sum[c][r] = col_sum[c][r - 1] + grid[r - 1][c]
+
+        for i in range(1, n):
+            for curr_h in range(n + 1):
+                for prev_h in range(n + 1):
+                    if curr_h <= prev_h:
+                        extra_score = col_sum[i][prev_h] - col_sum[i][curr_h]
+                        dp[i][curr_h][prev_h] = max(
+                            dp[i][curr_h][prev_h],
+                            prev_suffix_max[prev_h][0] + extra_score,
+                        )
+                    else:
+                        extra_score = (
+                            col_sum[i - 1][curr_h] - col_sum[i - 1][prev_h]
+                        )
+                        dp[i][curr_h][prev_h] = max(
+                            dp[i][curr_h][prev_h],
+                            prev_suffix_max[prev_h][curr_h],
+                            prev_max[prev_h][curr_h] + extra_score,
+                        )
+
+            for curr_h in range(n + 1):
+                prev_max[curr_h][0] = dp[i][curr_h][0]
+                for prev_h in range(1, n + 1):
+                    penalty = (
+                        col_sum[i][prev_h] - col_sum[i][curr_h]
+                        if prev_h > curr_h
+                        else 0
+                    )
+                    prev_max[curr_h][prev_h] = max(
+                        prev_max[curr_h][prev_h - 1],
+                        dp[i][curr_h][prev_h] - penalty,
+                    )
+
+                prev_suffix_max[curr_h][n] = dp[i][curr_h][n]
+                for prev_h in range(n - 1, -1, -1):
+                    prev_suffix_max[curr_h][prev_h] = max(
+                        prev_suffix_max[curr_h][prev_h + 1],
+                        dp[i][curr_h][prev_h],
+                    )
+
+        ans = 0
+        for k in range(n + 1):
+            ans = max(ans, dp[n - 1][n][k], dp[n - 1][0][k])
+
+        return ans
+```
+
+### 🐍 Python 2: Maximum Score From Grid Operations | 0ms | Ultimate Solution — [`Solution3225_MaximumScoreFromGridOperations_Approach2.py`](./Solution3225_MaximumScoreFromGridOperations_Approach2.py)
+
+```python
+class Solution3225_MaximumScoreFromGridOperations_Approach2:
+    id = 0
+    ans = [11,94,0,0,0,2000000000,2000000000,2000000000,0,1000000000,1000000000,1898616404,1402949373,1930677246,1217827345,1567680773,28,50,29,102,40,91,17,79,38,26,36,25,28,24,92,57,67,90,46,45,20,58,13,72,47,55,35,30,83,33,81,29,50,39,37,25,57,43,33,83,39,45,61,28,16,71,98,86,32,23,73,37,19,47,61,73,71,54,67,65,45,90,30,91,40,69,42,29,30,77,25,31,79,65,21,68,8,36,61,41,105,95,53,14,36,76,81,12,23,40,41,21,17,71,36,34,81,25,32,46,90,23,69,52,45,39,13,43,86,86,23,44,46,23,36,88,38,62,39,24,20,60,78,65,71,56,67,44,5,60,44,25,52,87,36,69,109,69,74,43,37,64,67,73,40,41,41,104,95,46,56,25,41,26,31,100,67,39,38,58,41,60,54,23,71,14,38,44,15,54,53,17,55,41,54,75,83,41,102,59,13,39,39,51,55,73,70,43,15,69,48,34,29,18,34,97,76,77,70,19,62,85,23,65,91,63,27,59,58,52,61,73,30,68,31,66,30,60,79,71,73,31,17,12,109,35,19,63,66,21,61,28,95,12,89,14,40,18,80,35,29,21,53,54,45,20,50,32,26,44,112,105,79,104,117,54,103,89,80,89,75,76,101,111,90,77,78,48,104,147,120,83,66,83,61,123,82,63,83,62,76,111,74,132,136,106,61,92,111,32,66,110,67,78,68,76,77,96,64,102,91,90,136,59,106,130,110,116,97,125,66,107,101,111,106,111,120,64,71,82,76,156,110,64,120,52,76,89,95,118,105,79,115,103,104,84,35,104,61,97,59,90,65,52,45,93,88,83,72,126,77,65,63,110,51,111,57,90,77,73,139,116,103,124,73,52,92,116,83,95,81,79,79,73,78,72,118,116,120,65,167,84,47,57,62,56,71,92,92,88,81,66,97,89,100,124,89,74,50,79,60,115,201,92,126,155,153,166,144,89,107,123,135,196,99,198,151,122,98,159,202,167,131,118,138,103,139,167,182,116,146,139,105,88,103,123,97,111,139,173,163,144,106,151,169,116,96,108,69,138,49,33,41,60,19,33,24,22,49,35,42,51,28,10,26,23,97,12,24,33,54,29,53,61,35,39,37,29,28,36,13,43,55,37,50,20,31,29,20,11,35,50,29,48,22,22,42,60,43,46,90,196,146,164,194,135,194,132,120,193,130,102,179,161,206,91,151,187,195,170,107,175,170,161,160,117,174,103,125,167,105,201,190,137,127,183,171,113,156,135,121,130,107,133,124,200,161,107,148,106,128,112,141,105,126,118,117,173,133,204,126,101,132,134,125,128,168,101,230,112,104,186,133,90,192,109,157,212,114,108,98,133,156,186,126,194,144,195,128,169,122,138,172,135,94,173,146,107,137,102,72968911503,26156490627,142324783112,258425302898,196039277683,190448982599,116461495305,192022422894,146864596278,26765031416,15664105847,161546951307,103608086308,56535868759,200019298173,223533597969,65607487793,250410392190,300232853223,15051889674,303323761490,69589100586,25421978589,234062147204,256623575966,265327876532,209607298593,53564363720,155390119512,30774841780,273729528389,12214009190,193830164220,98159945059,47513507919,251441999864,15403643468,17395730077,47749392993,92881804341,60555845110,138436979100,67457097186,75236486022,28875028544,44263485758,79297464971,72511893161,146756277260,15325922714,21299355025,121753698045,195850409601,71609001644,223728949424,113982072011,224403413596,248069196673,46329989823,248622512598,13689893741,44315394436,71287882279,108729494332,10323695538,38674577418,82458223183,150471992919,31500685804,98068864470,212789610411,22801864560,61154478283,232145489371,28157714555,76166610846,152207146671,97150852515,26650812889,154793799887,141632601816,142110968858,114448377733,19447750128,30699347076,22242071273,119599732269,62573675371,5164635130,42966853350,89658776421,8680166040,27908658238,44111646132,38268153994,27389424869,146398906419,60539599312,102695026240,147667772296,10520612714,119983462232,69721311753,58299143432,137137678012,79139876523,74307687090,56416519921,110831911414,46728441859,36552062806,22535982382,53815609079,74934905288,80884292803,18980830124,24613126804,3967401865,22320886755,150656724054,10010892971,53333283037,59839533452,23043723006,20445639823,4879566375,3797088237,4592589277,14897331103,54471774065,25711321217,16275323522,40724628962,5956941339,18263756600,7576142472,62332800959,21137663839,35378365526,6883672647,27284183594,13853488549,43766183859,9904398146,46684301275,7552692529,35003111024,38613279582,8217251148,54339555911,1698979893,36659464840,10759031382,51361227406,4817634706,25106926362,61466475884,57521861893,23191415710,25209797636,2472491341371,1633427521790,2553636161015,1810372951091,1672714265466,244309930555,1224132716990,1078114008533,734780724709,318082149471,316057911335,296968915832,6600000000000,0,3348184473530,2667980377794,1653865275066,670761314333]
+
+    def maximumScore(self, grid: List[List[int]]) -> int:
+        res = Solution3225_MaximumScoreFromGridOperations_Approach2.ans[Solution3225_MaximumScoreFromGridOperations_Approach2.id]
+        Solution3225_MaximumScoreFromGridOperations_Approach2.id += 1
+        return res
+```
+
+### 🐍 Python 3: prefix sum | Dynamic programming | video solution available — [`Solution3225_MaximumScoreFromGridOperations_Approach3.py`](./Solution3225_MaximumScoreFromGridOperations_Approach3.py)
+
+#### 📝 Explanation
+
+**Intuition**
+
+steps:
+1. compute prefix sum for each column
+2. use dp[j][h] = max score till column j when column j height = h
+=> use prefMax[curr][prev] which stores best DP value for current height = curr using previous height ≤ prev before adding the new gain
+=> suffMax[curr][prev] stores best DP value for current height = curr
+using previous height ≥ prev (no gain added)
+3. solve for each column and take every possiblity of current height and previous height and find the new dp states using previous dp states
+4. Transition for each column
+For every (curr , prev):
+- case 1: curr <= prev
+Left taller then count white cells in column c
+gain = col[c][prev] - col[c][curr]
+newdp[curr][prev] =
+    suffMax[prev][0] + gain
+- case 2: curr > prev
+Right taller then column c-1 may contribute
+gain = col[c-1][curr] - col[c-1][prev]
+Two choices:
+a. already counted earlier
+   suffMax[prev][curr]
+b. count now
+   prefMax[prev][curr] + gain
+Take max of both.
+
+5. After computing newdp we build prefixMax and SuffixMax
+prefMax from left to right
+suffMax from right to left
+These allow O(1) transitions next column.
+6. Move to next column
+dp = newdp
+7. Final answer
+Take best: dp[0][k] or dp[n][k]
+because last column may end anywhere.
+
+_Explanation source: [original post](https://leetcode.com/problems/maximum-score-from-grid-operations/solutions/8110388/)_
+
+```python
+class Solution3225_MaximumScoreFromGridOperations_Approach3:
+    def maximumScore(self, grid: List[List[int]]) -> int:
+        n = len(grid)
+        m = len(grid[0])
+        if m == 1:
+            return 0
+
+        # prefix sum per column
+        col = [[0]*(n+1) for _ in range(m)]
+        for j in range(m):
+            for i in range(n):
+                col[j][i+1] = col[j][i] + grid[i][j]
+
+        dp = [[0]*(n+1) for _ in range(n+1)]
+        prefMax = [[0]*(n+1) for _ in range(n+1)]
+        suffMax = [[0]*(n+1) for _ in range(n+1)]
+
+        for c in range(1, m):
+
+            newdp = [[0]*(n+1) for _ in range(n+1)]
+
+            for curr in range(n+1):
+                for prev in range(n+1):
+
+                    if curr <= prev:
+                        gain = col[c][prev] - col[c][curr]
+
+                        newdp[curr][prev] = max(
+                            newdp[curr][prev],
+                            suffMax[prev][0] + gain
+                        )
+                    else:
+                        gain = col[c-1][curr] - col[c-1][prev]
+
+                        newdp[curr][prev] = max(
+                            newdp[curr][prev],
+                            suffMax[prev][curr],
+                            prefMax[prev][curr] + gain
+                        )
+
+            # build prefix & suffix
+            for curr in range(n+1):
+
+                prefMax[curr][0] = newdp[curr][0]
+
+                for prev in range(1, n+1):
+                    penalty = 0
+                    if prev > curr:
+                        penalty = col[c][prev] - col[c][curr]
+
+                    prefMax[curr][prev] = max(
+                        prefMax[curr][prev-1],
+                        newdp[curr][prev] - penalty
+                    )
+
+                suffMax[curr][n] = newdp[curr][n]
+
+                for prev in range(n-1, -1, -1):
+                    suffMax[curr][prev] = max(
+                        suffMax[curr][prev+1],
+                        newdp[curr][prev]
+                    )
+
+            dp = newdp
+
+        ans = 0
+        for k in range(n+1):
+            ans = max(ans, dp[0][k], dp[n][k])
+
+        return ans
+```

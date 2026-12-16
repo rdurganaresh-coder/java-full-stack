@@ -1,0 +1,143 @@
+package leetcode.matrix.lc_1914_cyclically_rotating_a_grid.java;
+
+// Problem: Cyclically Rotating a Grid
+// Approach 3/3: Layer Simulation  + Circular array rotation | Without actual rotation | video solution available
+// Source: https://leetcode.com/problems/cyclically-rotating-a-grid/
+
+import java.util.*;
+
+/**
+ * [PROBLEM STATEMENT]
+ * #1914 - Cyclically Rotating a Grid (Medium)
+ *
+ * You are given an m x n integer matrix grid, where m and n are both even integers, and an integer k.
+ *
+ * The matrix is composed of several layers, which is shown in the below image, where each color is its own
+ * layer:
+ *
+ * A cyclic rotation of the matrix is done by cyclically rotating each layer in the matrix. To cyclically
+ * rotate a layer once, each element in the layer will take the place of the adjacent element in the
+ * counter-clockwise direction. An example rotation is shown below:
+ *
+ * Return the matrix after applying k cyclic rotations to it.
+ *
+ * Example 1:
+ *
+ * Input: grid = [[40,10],[30,20]], k = 1
+ * Output: [[10,20],[40,30]]
+ * Explanation: The figures above represent the grid at every state.
+ *
+ * Example 2:
+ *
+ * Input: grid = [[1,2,3,4],[5,6,7,8],[9,10,11,12],[13,14,15,16]], k = 2
+ * Output: [[3,4,8,12],[2,11,10,16],[1,7,6,15],[5,9,13,14]]
+ * Explanation: The figures above represent the grid at every state.
+ *
+ * Constraints:
+ *
+ * - m == grid.length
+ *
+ * - n == grid[i].length
+ *
+ * - 2 <= m, n <= 50
+ *
+ * - Both m and n are even integers.
+ *
+ * - 1 <= grid[i][j] <=^ 5000
+ *
+ * - 1 <= k <= 10^9
+ */
+public class Solution1914_CyclicallyRotatingAGrid_Approach3 {
+    public int[][] rotateGrid(int[][] grid, int k) {
+
+        int m = grid.length;
+        int n = grid[0].length;
+
+        int layers = Math.min(m, n) / 2;
+
+        for(int layer = 0; layer < layers; layer++) {
+
+            ArrayList<Integer> vals = new ArrayList<>();
+
+            int top = layer;
+            int left = layer;
+
+            int bottom = m - layer - 1;
+            int right = n - layer - 1;
+
+            // top row
+            for(int j = left; j <= right; j++) {
+                vals.add(grid[top][j]);
+            }
+
+            // right column
+            for(int i = top + 1; i <= bottom - 1; i++) {
+                vals.add(grid[i][right]);
+            }
+
+            // bottom row
+            for(int j = right; j >= left; j--) {
+                vals.add(grid[bottom][j]);
+            }
+
+            // left column
+            for(int i = bottom - 1; i >= top + 1; i--) {
+                vals.add(grid[i][left]);
+            }
+
+            int sz = vals.size();
+
+            int idx = k % sz;
+
+            // top row
+            for(int j = left; j <= right; j++) {
+
+                grid[top][j] = vals.get(idx);
+
+                idx++;
+
+                if(idx == sz) {
+                    idx = 0;
+                }
+            }
+
+            // right column
+            for(int i = top + 1; i <= bottom - 1; i++) {
+
+                grid[i][right] = vals.get(idx);
+
+                idx++;
+
+                if(idx == sz) {
+                    idx = 0;
+                }
+            }
+
+            // bottom row
+            for(int j = right; j >= left; j--) {
+
+                grid[bottom][j] = vals.get(idx);
+
+                idx++;
+
+                if(idx == sz) {
+                    idx = 0;
+                }
+            }
+
+            // left column
+            for(int i = bottom - 1; i >= top + 1; i--) {
+
+                grid[i][left] = vals.get(idx);
+
+                idx++;
+
+                if(idx == sz) {
+                    idx = 0;
+                }
+            }
+        }
+
+        return grid;
+    }
+}

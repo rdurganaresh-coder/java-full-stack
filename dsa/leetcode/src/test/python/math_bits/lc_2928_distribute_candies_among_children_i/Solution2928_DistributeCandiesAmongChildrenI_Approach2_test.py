@@ -1,0 +1,16 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / '../../../../main/java/leetcode/math_bits/lc_2928_distribute_candies_among_children_i/python'))
+
+import pytest
+
+from Solution2928_DistributeCandiesAmongChildrenI_Approach2 import Solution2928_DistributeCandiesAmongChildrenI_Approach2
+
+
+def test_example1():
+    assert Solution2928_DistributeCandiesAmongChildrenI_Approach2().distributeCandies(5, 2) == 3
+
+
+def test_example2():
+    assert Solution2928_DistributeCandiesAmongChildrenI_Approach2().distributeCandies(3, 3) == 10

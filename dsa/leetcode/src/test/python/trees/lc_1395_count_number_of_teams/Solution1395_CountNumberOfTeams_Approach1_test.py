@@ -1,0 +1,20 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / '../../../../main/java/leetcode/trees/lc_1395_count_number_of_teams/python'))
+
+import pytest
+
+from Solution1395_CountNumberOfTeams_Approach1 import Solution1395_CountNumberOfTeams_Approach1
+
+
+def test_example1():
+    assert Solution1395_CountNumberOfTeams_Approach1().numTeams([2, 5, 3, 4, 1]) == 3
+
+
+def test_example2():
+    assert Solution1395_CountNumberOfTeams_Approach1().numTeams([2, 1, 3]) == 0
+
+
+def test_example3():
+    assert Solution1395_CountNumberOfTeams_Approach1().numTeams([1, 2, 3, 4]) == 4

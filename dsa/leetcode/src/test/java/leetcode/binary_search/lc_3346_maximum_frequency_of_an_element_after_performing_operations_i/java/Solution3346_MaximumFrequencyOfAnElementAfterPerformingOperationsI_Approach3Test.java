@@ -1,0 +1,49 @@
+package leetcode.binary_search.lc_3346_maximum_frequency_of_an_element_after_performing_operations_i.java;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import java.util.*;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Unit tests for {@link Solution3346_MaximumFrequencyOfAnElementAfterPerformingOperationsI_Approach3}.
+ * Problem: Maximum Frequency of an Element After Performing Operations I - https://leetcode.com/problems/maximum-frequency-of-an-element-after-performing-operations-i/
+ *
+ * Test cases are generated from the examples in the problem statement.
+ */
+class Solution3346_MaximumFrequencyOfAnElementAfterPerformingOperationsI_Approach3Test {
+
+    private final Solution3346_MaximumFrequencyOfAnElementAfterPerformingOperationsI_Approach3 solution = new Solution3346_MaximumFrequencyOfAnElementAfterPerformingOperationsI_Approach3();
+
+    @Test
+    @DisplayName("Example 1")
+    void example1() {
+        // Input:  nums = [1,4,5], k = 1, numOperations = 2
+        // Output: 2
+        int[] nums = new int[]{1, 4, 5};
+        int k = 1;
+        int ops = 2;
+        int expected = 2;
+
+        int actual = solution.maxFrequency(nums, k, ops);
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("Example 2")
+    void example2() {
+        // Input:  nums = [5,11,20,20], k = 5, numOperations = 1
+        // Output: 2
+        int[] nums = new int[]{5, 11, 20, 20};
+        int k = 5;
+        int ops = 1;
+        int expected = 2;
+
+        int actual = solution.maxFrequency(nums, k, ops);
+
+        assertEquals(expected, actual);
+    }
+}

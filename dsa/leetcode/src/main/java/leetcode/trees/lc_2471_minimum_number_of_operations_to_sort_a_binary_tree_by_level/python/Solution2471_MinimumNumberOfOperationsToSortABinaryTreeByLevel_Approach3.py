@@ -1,0 +1,42 @@
+# Problem: Minimum Number of Operations to Sort a Binary Tree by Level
+# Approach: BFS levelwise transversal+compare with sorted or dfs cycle lengths||29 ms Beats 97.95%
+# Source: https://leetcode.com/problems/minimum-number-of-operations-to-sort-a-binary-tree-by-level/
+
+from __future__ import annotations
+import bisect, collections, functools, heapq, itertools, math
+from collections import Counter, defaultdict, deque
+from typing import *
+
+
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution2471_MinimumNumberOfOperationsToSortABinaryTreeByLevel_Approach3:
+    def minimumOperations(self, root: Optional[TreeNode]) -> int:
+        def dfs(i, idx, viz):
+            if viz[i]: return 0
+            viz[i]=True
+            j=idx[i]
+            return 1+dfs(j, idx, viz)
+
+        q=deque()
+        q.append(root)
+        swaps=0
+        while q:
+            qz=len(q)
+            arr=[0]*qz
+            for i in range(qz):
+                node=q.popleft()
+                arr[i]=node.val
+                if node.left: q.append(node.left)
+                if node.right: q.append(node.right)
+            idx=sorted(range(qz), key = lambda k : arr[k])
+
+            viz=[False]*qz
+            for i in range(qz):
+                if not viz[i]:
+                    swaps+=dfs(i, idx, viz)-1
+        return swaps

@@ -1,0 +1,125 @@
+[← Back to Bit Manipulation & Math](../../README.md)
+
+# 🧩 #1318 — Minimum Flips to Make a OR b Equal to c (Python)
+
+## 📖 Problem Statement
+
+Given 3 positives numbers `a`, `b` and `c`. Return the minimum flips required in some bits of `a` and `b` to make ( `a` OR `b` == `c` ). (bitwise OR operation).  
+Flip operation consists of change **any** single bit 1 to 0 or change the bit 0 to 1 in their binary representation.
+
+**Example 1:**
+
+![](../java/images/lc_1318_minimum_flips_to_make_a_or_b_equal_to_c_img1.png)
+    
+    
+
+    **Input:** a = 2, b = 6, c = 5
+
+    **Output:** 3
+
+    **Explanation:** After flips a = 1 , b = 4 , c = 5 such that (a OR b == c)
+
+**Example 2:**
+    
+    
+
+    **Input:** a = 4, b = 2, c = 7
+
+    **Output:** 1
+
+    
+
+**Example 3:**
+    
+    
+
+    **Input:** a = 1, b = 2, c = 3
+
+    **Output:** 0
+
+    
+
+**Constraints:**
+
+  * `1 <= a <= 10^9`
+  * `1 <= b <= 10^9`
+  * `1 <= c <= 10^9`
+
+---
+
+## 🐍 Python Solutions
+
+**Python tests:** [`Solution1318_MinimumFlipsToMakeAOrBEqualToC_test.py`](../../../../../../test/python/math_bits/lc_1318_minimum_flips_to_make_a_or_b_equal_to_c/Solution1318_MinimumFlipsToMakeAOrBEqualToC_test.py)
+
+### 🐍 Python 1: 💡Easiest & Simplest Approach |✅Beats 100%[0ms] — [`Solution1318_MinimumFlipsToMakeAOrBEqualToC.py`](./Solution1318_MinimumFlipsToMakeAOrBEqualToC.py)
+
+#### 📝 Explanation
+
+**Intuition**
+
+To make `(a | b) == c`, we must ensure that each bit of `a` and `b` results in the same bit in `c` after applying the OR operation.
+
+- If `c` has a `1`, at least one of `a` or `b` must also have a `1`.
+- If `c` has a `0`, both `a` and `b` must have `0`s.
+So we check each bit and count how many flips are required to make this condition true.
+---
+
+**Approach**
+
+- We examine the least significant bit (LSB) of `a`, `b`, and `c` using `& 1`.
+- If `c` is `0` and `a` or `b` is `1`, we need to flip each `1` bit to `0`.
+- NOTE: Both 1 bits must be flipped else 1^0=1 will cause incorrect behaviour.
+- If `c` is `1` and both `a` and `b` are `0`, we need to flip one of them to `1`.
+- Right shift `a`, `b`, and `c` in every iteration to process all bits.
+- We repeat this process till all 3 numbers become 0 i.e. all 1 bits have been exhausted/checked.
+
+---
+
+**🧪 Dry Run Example**
+
+Let's take the example:
+**a = 2 (010), b = 6 (110), c = 5 (101)**
+
+🔢 **Total flips required = 1 + 2 + 0 = 3**
+
+➡️ **Output = 3**
+
+---
+
+**Complexity**
+
+- Time complexity:  O(1)
+  - `O(1)` → Since we are working on a fixed number of 32 bits.
+
+- Space complexity:  O(1)
+  - `O(1)` → We use only a constant amount of space.
+
+---
+**Please Upvote if you find this solution helpful !!**
+
+_Explanation source: [original post](https://leetcode.com/problems/minimum-flips-to-make-a-or-b-equal-to-c/solutions/6795874/)_
+
+```python
+class Solution1318_MinimumFlipsToMakeAOrBEqualToC:
+    def minFlips(self, a: int, b: int, c: int) -> int:
+        count = 0
+        while a != 0 or b != 0 or c != 0:
+            abit = a & 1
+            bbit = b & 1
+            cbit = c & 1
+
+            if cbit == 0:
+                if abit == 1:
+                    count += 1
+                if bbit == 1:
+                    count += 1
+            else:
+                if abit == 0 and bbit == 0:
+                    count += 1
+
+            a >>= 1
+            b >>= 1
+            c >>= 1
+
+        return count
+```

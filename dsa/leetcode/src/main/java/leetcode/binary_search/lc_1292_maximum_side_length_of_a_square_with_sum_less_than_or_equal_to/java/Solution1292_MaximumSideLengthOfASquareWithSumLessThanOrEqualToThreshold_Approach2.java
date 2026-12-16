@@ -1,0 +1,78 @@
+package leetcode.binary_search.lc_1292_maximum_side_length_of_a_square_with_sum_less_than_or_equal_to.java;
+
+// Problem: Maximum Side Length of a Square with Sum Less than or Equal to Threshold
+// Approach 2/3: Official Editorial #2
+// Source: https://leetcode.com/problems/maximum-side-length-of-a-square-with-sum-less-than-or-equal-to-threshold/
+
+import java.util.*;
+
+/**
+ * [PROBLEM STATEMENT]
+ * #1292 - Maximum Side Length of a Square with Sum Less than or Equal to Threshold (Medium)
+ *
+ * Given a m x n matrix mat and an integer threshold, return the maximum side-length of a square with a sum
+ * less than or equal to threshold or return 0 if there is no such square.
+ *
+ * Example 1:
+ *
+ * Input: mat = [[1,1,3,2,4,3,2],[1,1,3,2,4,3,2],[1,1,3,2,4,3,2]], threshold = 4
+ * Output: 2
+ * Explanation: The maximum side length of square with sum less than or equal to 4 is 2 as shown.
+ *
+ * Example 2:
+ *
+ * Input: mat = [[2,2,2,2,2],[2,2,2,2,2],[2,2,2,2,2],[2,2,2,2,2],[2,2,2,2,2]], threshold = 1
+ * Output: 0
+ *
+ * Constraints:
+ *
+ * - m == mat.length
+ *
+ * - n == mat[i].length
+ *
+ * - 1 <= m, n <= 300
+ *
+ * - 0 <= mat[i][j] <= 10^4
+ *
+ * - 0 <= threshold <= 10^5
+ */
+public class Solution1292_MaximumSideLengthOfASquareWithSumLessThanOrEqualToThreshold_Approach2 {
+
+    private int getRect(int[][] P, int x1, int y1, int x2, int y2) {
+        return P[x2][y2] - P[x1 - 1][y2] - P[x2][y1 - 1] + P[x1 - 1][y1 - 1];
+    }
+
+    public int maxSideLength(int[][] mat, int threshold) {
+        int m = mat.length;
+        int n = mat[0].length;
+        int[][] P = new int[m + 1][n + 1];
+        for (int i = 1; i <= m; ++i) {
+            for (int j = 1; j <= n; ++j) {
+                P[i][j] =
+                    P[i - 1][j] +
+                    P[i][j - 1] -
+                    P[i - 1][j - 1] +
+                    mat[i - 1][j - 1];
+            }
+        }
+
+        int r = Math.min(m, n);
+        int ans = 0;
+        for (int i = 1; i <= m; ++i) {
+            for (int j = 1; j <= n; ++j) {
+                for (int c = ans + 1; c <= r; ++c) {
+                    if (
+                        i + c - 1 <= m &&
+                        j + c - 1 <= n &&
+                        getRect(P, i, j, i + c - 1, j + c - 1) <= threshold
+                    ) {
+                        ++ans;
+                    } else {
+                        break;
+                    }
+                }
+            }
+        }
+        return ans;
+    }
+}

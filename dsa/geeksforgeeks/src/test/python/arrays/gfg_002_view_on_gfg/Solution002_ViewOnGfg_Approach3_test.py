@@ -1,0 +1,13 @@
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / '../../../../../solutions/arrays/gfg_002_view_on_gfg/python'))
+
+import Solution002_ViewOnGfg_Approach3
+
+
+@pytest.mark.skip(reason="Write this case by hand: no runnable example could be generated")
+def test_add_cases():
+    pass

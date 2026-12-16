@@ -1,0 +1,28 @@
+MISSING / FAILED problems: 3 failed, 1 partial
+Sheet: GeeksForgeeksUpdated.xlsx
+======================================================================
+
+--- FAILED (nothing saved) ---
+
+1. [#2267] Overcoming Common Problems In Competitive Programming
+   Folder: competitive_programming/gfg_2267_overcoming_common_problems_in_competitive_programming
+   URL:    https://www.geeksforgeeks.org/overcoming-common-problems-in-competitive-programming/
+   - No Java or Python code found on page
+
+2. [#2269] C Magicians Stl Algorithms
+   Folder: competitive_programming/gfg_2269_c_magicians_stl_algorithms
+   URL:    https://www.geeksforgeeks.org/c-magicians-stl-algorithms/
+   - No Java or Python code found on page
+
+3. [#2270] Useful Array Algorithms In C Stl
+   Folder: competitive_programming/gfg_2270_useful_array_algorithms_in_c_stl
+   URL:    https://www.geeksforgeeks.org/useful-array-algorithms-in-c-stl/
+   - No Java or Python code found on page
+
+
+--- PARTIAL (saved, but something is missing) ---
+
+1. [#2268] Aks Primality Test
+   Folder: competitive_programming/gfg_2268_aks_primality_test
+   URL:    https://www.geeksforgeeks.org/aks-primality-test/
+   - No Input/Output examples found in the problem statement (tests have no cases)

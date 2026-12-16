@@ -1,0 +1,22 @@
+# Problem: Find The K-th Lucky Number
+# Approach: Official Editorial #2
+# Source: https://leetcode.com/problems/find-the-k-th-lucky-number/
+
+from __future__ import annotations
+import bisect, collections, functools, heapq, itertools, math
+from collections import Counter, defaultdict, deque
+from typing import *
+
+
+class Solution2802_FindTheKThLuckyNumber_Approach2:
+    def kthLuckyNumber(self, k: int) -> str:
+        # Increment k to account for 1-based indexing
+        k = k + 1
+
+        # For each digit in the binary representation of k except the most significant
+        # Prepend 4 to the result if the digit is 0 and 7 otherwise
+        kth_lucky_num = ""
+        while k > 1:
+            kth_lucky_num = "".join((("7" if k & 1 else "4"), kth_lucky_num))
+            k >>= 1
+        return kth_lucky_num

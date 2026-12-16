@@ -1,0 +1,66 @@
+package leetcode.trees.lc_0720_longest_word_in_dictionary.java;
+
+// Problem: Longest Word in Dictionary
+// Approach 2/3: Official Editorial #2
+// Source: https://leetcode.com/problems/longest-word-in-dictionary/
+
+import java.util.*;
+
+/**
+ * [PROBLEM STATEMENT]
+ * #720 - Longest Word in Dictionary (Medium)
+ *
+ * Given an array of strings words representing an English Dictionary, return the longest word in words that
+ * can be built one character at a time by other words in words.
+ *
+ * If there is more than one possible answer, return the longest word with the smallest lexicographical
+ * order. If there is no answer, return the empty string.
+ *
+ * Note that the word should be built from left to right with each additional character being added to the
+ * end of a previous word.
+ *
+ * Example 1:
+ *
+ * Input: words = ["w","wo","wor","worl","world"]
+ * Output: "world"
+ * Explanation: The word "world" can be built one character at a time by "w", "wo", "wor", and "worl".
+ *
+ * Example 2:
+ *
+ * Input: words = ["a","banana","app","appl","ap","apply","apple"]
+ * Output: "apple"
+ * Explanation: Both "apply" and "apple" can be built from other words in the dictionary. However, "apple"
+ * is lexicographically smaller than "apply".
+ *
+ * Constraints:
+ *
+ * - 1 <= words.length <= 1000
+ *
+ * - 1 <= words[i].length <= 30
+ *
+ * - words[i] consists of lowercase English letters.
+ */
+public class Solution0720_LongestWordInDictionary_Approach2 {
+    public String longestWord(String[] words) {
+        Set<String> wordset = new HashSet();
+        for (String word: words) {
+            wordset.add(word);
+        }
+        Arrays.sort(words, (a, b) -> a.length() == b.length()
+                    ? a.compareTo(b) : b.length() - a.length());
+        for (String word: words) {
+            boolean good = true;
+            for (int k = 1; k < word.length(); ++k) {
+                if (!wordset.contains(word.substring(0, k))) {
+                    good = false;
+                    break;
+                }
+            }
+            if (good) {
+                return word;
+            }
+        }
+
+        return "";
+    }
+}

@@ -1,0 +1,14 @@
+Problems in sheet: 3595
+Complete: 2079
+With MISSING: 1233
+With WARN: 1224
+
+Issue kinds:
+  955  No Python solution
+  729  Problem statement missing in notes
+  515  <file> is only a starter template / empty
+  515  No real solution exists, only starter templates
+  491  No .java solution files <file>
+  227  No .sql solution files <file>
+  114  <file> has no problem statement comment
+   49  Test missing for <file>

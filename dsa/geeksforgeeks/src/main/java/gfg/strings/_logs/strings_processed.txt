@@ -1,0 +1,21 @@
+PROCESSED OK: 4 new, 0 already existed
+Sheet: GeeksForgeeksUpdated.xlsx
+======================================================================
+
+1. [#2396] A Program To Check If Strings Are Rotations Of Each Other
+   Folder: strings/gfg_2396_a_program_to_check_if_strings_are_rotations_of_each_other
+   URL:    https://www.geeksforgeeks.org/a-program-to-check-if-strings-are-rotations-of-each-other/
+
+2. [#2397] Add N Binary Strings
+   Folder: strings/gfg_2397_add_n_binary_strings
+   URL:    https://www.geeksforgeeks.org/add-n-binary-strings/
+
+3. [#2399] Alphanumeric Abbreviations Of A String
+   Folder: strings/gfg_2399_alphanumeric_abbreviations_of_a_string
+   URL:    https://www.geeksforgeeks.org/alphanumeric-abbreviations-of-a-string/
+
+4. [#2400] Alternate Lower Upper String Sort
+   Folder: strings/gfg_2400_alternate_lower_upper_string_sort
+   URL:    https://www.geeksforgeeks.org/alternate-lower-upper-string-sort/
+
+--- already existed (skipped) ---

@@ -1,0 +1,55 @@
+package leetcode.math_bits.lc_2364_count_number_of_bad_pairs.java;
+
+// Problem: Count Number of Bad Pairs
+// Approach 3/3: Mathematical Explanation | Example Walkthrough | BEATS 100%
+// Source: https://leetcode.com/problems/count-number-of-bad-pairs/
+
+import java.util.*;
+
+import java.util.HashMap;
+import java.util.Map;
+/**
+ * [PROBLEM STATEMENT]
+ * #2364 - Count Number of Bad Pairs (Medium)
+ *
+ * You are given a 0-indexed integer array nums. A pair of indices (i, j) is a bad pair if i < j and j - i
+ * != nums[j] - nums[i].
+ *
+ * Return the total number of bad pairs in nums.
+ *
+ * Example 1:
+ *
+ * Input: nums = [4,1,3,3]
+ * Output: 5
+ * Explanation: The pair (0, 1) is a bad pair since 1 - 0 != 1 - 4.
+ * The pair (0, 2) is a bad pair since 2 - 0 != 3 - 4, 2 != -1.
+ * The pair (0, 3) is a bad pair since 3 - 0 != 3 - 4, 3 != -1.
+ * The pair (1, 2) is a bad pair since 2 - 1 != 3 - 1, 1 != 2.
+ * The pair (2, 3) is a bad pair since 3 - 2 != 3 - 3, 1 != 0.
+ * There are a total of 5 bad pairs, so we return 5.
+ *
+ * Example 2:
+ *
+ * Input: nums = [1,2,3,4,5]
+ * Output: 0
+ * Explanation: There are no bad pairs.
+ *
+ * Constraints:
+ *
+ * - 1 <= nums.length <= 10^5
+ *
+ * - 1 <= nums[i] <= 10^9
+ */
+public class Solution2364_CountNumberOfBadPairs_Approach3 {
+    public long countBadPairs(int[] nums) {
+        int n = nums.length;
+        long totalPairs = (long)n * (n - 1) / 2;
+        Map<Integer, Long> diffCount = new HashMap<>();
+        for (int i = 0; i < n; i++) {
+            int diff = nums[i] - i;
+            totalPairs -= diffCount.getOrDefault(diff, 0L);
+            diffCount.put(diff, diffCount.getOrDefault(diff, 0L) + 1);
+        }
+        return totalPairs;
+    }
+}

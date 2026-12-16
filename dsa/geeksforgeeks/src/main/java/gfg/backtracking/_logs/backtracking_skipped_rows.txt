@@ -1,0 +1,42 @@
+SHEET ROWS NOT PROCESSED: 13
+Sheet: GeeksForgeeksUpdated.xlsx
+======================================================================
+
+1. line 4: duplicate URL (sheet Backtracking)
+   Rat in a Maze -> https://www.geeksforgeeks.org/rat-in-a-maze-backtracking-2/
+
+2. line 6: duplicate URL (sheet Backtracking)
+   N Queen in O(n) space -> https://www.geeksforgeeks.org/n-queen-in-on-space/
+
+3. line 7: duplicate URL (sheet Backtracking)
+   Printing all solutions in N-Queen Problem -> https://www.geeksforgeeks.org/printing-solutions-n-queen-problem/
+
+4. line 12: duplicate URL (sheet Backtracking)
+   Sudoku -> https://www.geeksforgeeks.org/sudoku-backtracking-7/
+
+5. line 16: duplicate URL (sheet Backtracking)
+   Boggle | Set 2 (Using Trie) -> https://www.geeksforgeeks.org/boggle-set-2-using-trie/
+
+6. line 18: duplicate URL (sheet Backtracking)
+   Backtracking to find all subsets -> https://www.geeksforgeeks.org/backtracking-to-find-all-subsets/
+
+7. line 19: duplicate URL (sheet Backtracking)
+   Print the DFS traversal step-wise (Backtracking also) -> https://www.geeksforgeeks.org/print-the-dfs-traversal-step-wise-backtracking-also/
+
+8. line 22: duplicate URL (sheet Backtracking)
+   Minimum queens required to cover all the squares of a chess board -> https://www.geeksforgeeks.org/minimum-queens-required-to-cover-all-the-squares-of-a-chess-board/
+
+9. line 27: duplicate URL (sheet Backtracking)
+   Rat in a Maze with multiple steps or  jump allowed -> https://www.geeksforgeeks.org/rat-in-a-maze-with-multiple-steps-jump-allowed/
+
+10. line 43: duplicate URL (sheet Backtracking)
+   Find shortest safe route in a path with landmines -> https://www.geeksforgeeks.org/find-shortest-safe-route-in-a-path-with-landmines/
+
+11. line 44: duplicate URL (sheet Backtracking)
+   Longest Possible Route in a Matrix with Hurdles -> https://www.geeksforgeeks.org/longest-possible-route-in-a-matrix-with-hurdles/
+
+12. line 51: duplicate URL (sheet Backtracking)
+   Print all possible paths from top left to bottom right of a mXn matrix -> https://www.geeksforgeeks.org/print-all-possible-paths-from-top-left-to-bottom-right-of-a-mxn-matrix/
+
+13. line 53: duplicate URL (sheet Backtracking)
+   Given an array A[] and a number x, check for pair in A[] with sum as x -> https://www.geeksforgeeks.org/given-an-array-a-and-a-number-x-check-for-pair-in-a-with-sum-as-x/

@@ -1,0 +1,374 @@
+[← Back to Bit Manipulation & Math](../../README.md)
+
+# 🧩 #1840 — Maximum Building Height (Python)
+
+## 📖 Problem Statement
+
+You want to build `n` new buildings in a city. The new buildings will be built in a line and are labeled from `1` to `n`.
+
+However, there are city restrictions on the heights of the new buildings:
+
+  * The height of each building must be a non-negative integer.
+  * The height of the first building **must** be `0`.
+  * The height difference between any two adjacent buildings **cannot exceed** `1`.
+
+
+
+Additionally, there are city restrictions on the maximum height of specific buildings. These restrictions are given as a 2D integer array `restrictions` where `restrictions[i] = [id_i, maxHeight_i]` indicates that building `id_i` must have a height **less than or equal to** `maxHeight_i`.
+
+It is guaranteed that each building will appear **at most once** in `restrictions`, and building `1` will **not** be in `restrictions`.
+
+Return _the**maximum possible height** of the **tallest** building_.
+
+**Example 1:**
+
+![](../java/images/lc_1840_maximum_building_height_img1.png)
+    
+    
+    **Input:** n = 5, restrictions = [[2,1],[4,1]]
+    **Output:** 2
+    **Explanation:** The green area in the image indicates the maximum allowed height for each building.
+    We can build the buildings with heights [0,1,2,1,2], and the tallest building has a height of 2.
+
+**Example 2:**
+
+![](../java/images/lc_1840_maximum_building_height_img2.png)
+    
+    
+    **Input:** n = 6, restrictions = []
+    **Output:** 5
+    **Explanation:** The green area in the image indicates the maximum allowed height for each building.
+    We can build the buildings with heights [0,1,2,3,4,5], and the tallest building has a height of 5.
+    
+
+**Example 3:**
+
+![](../java/images/lc_1840_maximum_building_height_img3.png)
+    
+    
+    **Input:** n = 10, restrictions = [[5,3],[2,5],[7,4],[10,3]]
+    **Output:** 5
+    **Explanation:** The green area in the image indicates the maximum allowed height for each building.
+    We can build the buildings with heights [0,1,2,3,3,4,4,5,4,3], and the tallest building has a height of 5.
+    
+
+**Constraints:**
+
+  * `2 <= n <= 10^9`
+  * `0 <= restrictions.length <= min(n - 1, 10^5)`
+  * `2 <= id_i <= n`
+  * `id_i` is **unique**.
+  * `0 <= maxHeight_i <= 10^9`
+
+---
+
+## 🐍 Python Solutions
+
+**Python tests:** [`Solution1840_MaximumBuildingHeight_Approach1_test.py`](../../../../../../test/python/math_bits/lc_1840_maximum_building_height/Solution1840_MaximumBuildingHeight_Approach1_test.py) · [`Solution1840_MaximumBuildingHeight_Approach2_test.py`](../../../../../../test/python/math_bits/lc_1840_maximum_building_height/Solution1840_MaximumBuildingHeight_Approach2_test.py) · [`Solution1840_MaximumBuildingHeight_Approach3_test.py`](../../../../../../test/python/math_bits/lc_1840_maximum_building_height/Solution1840_MaximumBuildingHeight_Approach3_test.py)
+
+### 🐍 Python 1: Official Editorial #1 — [`Solution1840_MaximumBuildingHeight_Approach1.py`](./Solution1840_MaximumBuildingHeight_Approach1.py)
+
+```python
+class Solution1840_MaximumBuildingHeight_Approach1:
+    def maxBuilding(self, n: int, restrictions: List[List[int]]) -> int:
+        r = restrictions
+        # Add restriction (1, 0)
+        r.append([1, 0])
+        r.sort()
+
+        # Add restriction (n, n-1)
+        if r[-1][0] != n:
+            r.append([n, n - 1])
+
+        m = len(r)
+
+        # Pass restrictions from left to right
+        for i in range(1, m):
+            r[i][1] = min(r[i][1], r[i - 1][1] + (r[i][0] - r[i - 1][0]))
+        # Pass restrictions from right to left
+        for i in range(m - 2, 0, -1):
+            r[i][1] = min(r[i][1], r[i + 1][1] + (r[i + 1][0] - r[i][0]))
+
+        ans = 0
+        for i in range(m - 1):
+            # Calculate the maximum height of the buildings between r[i][0] and r[i][1]
+            best = ((r[i + 1][0] - r[i][0]) + r[i][1] + r[i + 1][1]) // 2
+            ans = max(ans, best)
+
+        return ans
+```
+
+### 🐍 Python 2: Maximum Building Height | Greedy | Linear Algebra | Math Explanation — [`Solution1840_MaximumBuildingHeight_Approach2.py`](./Solution1840_MaximumBuildingHeight_Approach2.py)
+
+#### 📝 Explanation
+
+---
+
+**Peak Between Two Buildings**
+
+Let's consider two restricted buildings whose $heights$ are known (with an arbitrary distance between them):
+
+- How do we find the maximum possible $peak$ without creating the elements in between?
+<div align=center>
+
+</div>
+
+---
+Since we know the $difference$ between two neighbors must be $\le 1$.
+Also, we have the given $x=id$ and $y=height$ values.
+
+Then, we can model a set of $linear~equations$:
+
+<div align=center>
+
+</div>
+
+- $Eq. 1$: Moving from $left$ to $right$, the slope is increasing with $m = 1$.
+- $Eq. 2$: In reverse, the slope is decreasing with $m = -1$.
+
+---
+
+**Linear Algebra**
+
+Using the $point-slope$ form of linear equation:
+
+$$
+\begin{aligned}
+y - y_0 = m(x - x_0)
+
+\end{aligned}
+$$
+
+We can derive the two linear equations as:
+
+$$
+\begin{aligned}
+y - y_1 &= 1(x - x_1)&&&y - y_2 &= -1(x - x_2)\\
+y &= x - x_1 + y_1&&&  y &= -x + x_2 + y_2
+\end{aligned}
+$$
+
+We can find the $y_{peak}$ by computing the $intersection$ of the two linear equations:
+
+$$
+\begin{aligned}
+x - x_1 + y_1 &= -x + x_2 + y_2\\
+x &= \frac{x_1 + x_2 - y_1 + y_2}{2}
+\end{aligned}
+$$
+
+Solve for $y$:
+
+$$
+\begin{aligned}
+y &= x - x_1 + y_1\\
+&= \left(\frac{x_1 + x_2 - y_1 + y_2}{2}\right) - x_1 + y_1\\
+&= \frac{x_1 + x_2 - y_1 + y_2 - 2x_1 + 2y_1}{2}\\
+y &= \frac{y_1 + y_2 + x_2 - x_1}{2}\\
+y_{peak} &= \boxed{\left\lfloor\frac{y_1 + y_2 + x_2 - x_1}{2}\right\rfloor}
+\end{aligned}
+$$
+
+---
+
+Note that if there are no $restrictions$, we can build the buildings with linearly increasing heights with $m=1$, and the maximum peak is simply $n - 1$.
+
+<div align=center>
+
+</div>
+
+> For any given id $x$, the height cannot exceed more than $x-1$.
+
+---
+
+**Restriction Array**
+
+In this problem, we are given an array of $restrictions$, which limit the height of a building.
+
+After $sorting$ and $preprocessing$, the objective becomes very simple:
+- We only need to find the $peak$ between each pair of adjacent elements.
+
+<div align=center>
+
+</div>
+
+To make the boundaries easier to process, we add $sentinel$ elements to both ends:
+
+$$
+\begin{aligned}
+front &= [0,1]\\
+back &= [n,n-1]\\
+\end{aligned}
+$$
+
+> The $back$ comparison can be implemented in the $return$ statement.
+
+---
+
+**Shaving Off Extra Height Restrictions**
+
+<div align=center>
+
+</div>
+
+We must ensure the baseline height restrictions $y_1$ and $y_2$ are physically reachable.
+
+- If a $height~restriction$ is too high to be reached from its neighbor using the maximum slope of $1$,
+- then it is mathematically impossible and will cause the $peak$ formula to return an unrealistic, inflated value.
+
+---
+
+**Using the same slope formula**
+
+- The maximum height difference between two buildings is strictly bounded by their horizontal distance:
+
+$$
+\begin{aligned}
+\Delta y &\le\Delta x\\
+
+\end{aligned}
+$$
+
+Solving for the current building's height $y_2$:
+
+$$
+\begin{aligned}
+y_2 - y_1 &\le \Delta x\\
+y_2 &\le y_1 + \Delta x\\
+y_{cap} &\le \boxed{y_1 + |x_2 - x_1|}
+\end{aligned}
+$$
+
+Apply this in both the $forward$ and $backward$ passes.
+
+---
+**Given**
+
+<div align=center>
+
+</div>
+
+As mentioned earlier, after processing the restrictions:
+- We compute the $peak$ between each pair of adjacent elements.
+- Finally, determine the $global~maximum$.
+
+---
+
+>The code is intended to fit the explanation, so it might not be as fast.
+
+**Time Complexity:** $O(r\log r)$
+**Space Complexity:** $O(1)~or~O(r)$
+
+_Explanation source: [original post](https://leetcode.com/problems/maximum-building-height/solutions/8346225/)_
+
+```python
+class Solution1840_MaximumBuildingHeight_Approach2:
+    def maxBuilding(self, num: int, r: list[list[int]]) -> int:
+        r.append([1, 0])
+        r.sort()
+        n = len(r)
+
+        def yCap(x1, y1, x2, y2):
+            return min(y2, y1 + abs(x2 - x1))
+
+        def yPeak(x1, y1, x2, y2):
+            return (y1 + y2 + x2 - x1) >> 1
+
+        for i in range(1, n):
+            r[i][1] = yCap(*r[i - 1], *r[i])
+
+        for i in range(n - 2, -1, -1):
+            r[i][1] = yCap(*r[i + 1], *r[i])
+
+        res = 0
+        for i in range(1, n):
+            res = max(res, yPeak(*r[i - 1], *r[i]))
+
+        return max(res, r[-1][1] + num - r[-1][0])
+```
+
+### 🐍 Python 3: Constraint Propagation + Peak Calculation | video solution available — [`Solution1840_MaximumBuildingHeight_Approach3.py`](./Solution1840_MaximumBuildingHeight_Approach3.py)
+
+#### 📝 Explanation
+
+**Intuition**
+
+**Approach**
+
+1. as it is given that adjacent buildings should have a height difference of 1. so if a building has height h, then a building d positions away can have at most height h + d.
+2.
+
+- example:
+(2,1) and (5,5)
+d = 3
+Starting from height 1, the tallest possible height at building 5 is:
+1 => 2 => 3 => 4
+Therefore (5,5) must be reduced to (5,4)
+- so to update the restriction as per the rules, we do the left to right pass.
+3.
+
+- similarly to tighten the restriction from the right side, we do a right to left pass.
+4. after doing both right to left and left to right pass, now every builidng store the heigth that it can achieve following restrictions from both the sides.
+5. now we will find the tallest building:
+- suppose we have two building (i,hi) and (j,hj). now we need to find the tallest builiding between them.
+- let that builiding be x, at a t distance away from ith building.
+
+- so now between every restriction, we find the tallest building using the formual.
+**6. overall steps**
+
+- add the boundary restriction:
+(1,0) and if there is no restriction for nth building then (n,n-1)
+- sort the restrictions
+- do the left to right pass
+- do the right to left pass
+- find the peaks or tallest building between the restriction
+- return the max height of the building
+
+**Complexity**
+
+- Time complexity:
+Sorting: O(k log k)
+Left-to-right pass: O(k)
+Right-to-left pass: O(k)
+Peak computation: O(k)
+
+Total: O(k log k)
+where k is the size of restrictions array
+
+- Space complexity:
+O(1)
+
+_Explanation source: [original post](https://leetcode.com/problems/maximum-building-height/solutions/8346088/)_
+
+```python
+class Solution1840_MaximumBuildingHeight_Approach3:
+    def maxBuilding(self, n: int, restrictions: List[List[int]]) -> int:
+        restrictions.append([1, 0])
+        restrictions.sort()
+
+        if restrictions[-1][0] != n:
+            restrictions.append([n, n - 1])
+
+        m = len(restrictions)
+
+        # Left -> Right
+        for i in range(1, m):
+            dist = restrictions[i][0] - restrictions[i - 1][0]
+            restrictions[i][1] = min(restrictions[i][1],restrictions[i - 1][1] + dist)
+
+        # Right -> Left
+        for i in range(m - 2, -1, -1):
+            dist = restrictions[i + 1][0] - restrictions[i][0]
+            restrictions[i][1] = min(restrictions[i][1],restrictions[i + 1][1] + dist)
+
+        ans = 0
+
+        for i in range(1, m):
+            x1, h1 = restrictions[i - 1]
+            x2, h2 = restrictions[i]
+
+            d = x2 - x1
+            ans = max(ans, (h1 + h2 + d) // 2)
+
+        return ans
+```

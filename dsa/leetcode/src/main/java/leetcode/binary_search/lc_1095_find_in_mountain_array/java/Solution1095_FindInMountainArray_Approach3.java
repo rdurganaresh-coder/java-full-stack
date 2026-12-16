@@ -1,0 +1,121 @@
+package leetcode.binary_search.lc_1095_find_in_mountain_array.java;
+
+// Problem: Find in Mountain Array
+// Approach 3/3: Official Editorial #3
+// Source: https://leetcode.com/problems/find-in-mountain-array/
+
+import java.util.*;
+
+/**
+ * [PROBLEM STATEMENT]
+ * #1095 - Find in Mountain Array (Hard)
+ *
+ * (This problem is an interactive problem.)
+ *
+ * You may recall that an array arr is a mountain array if and only if:
+ *
+ * - arr.length >= 3
+ *
+ * - There exists some i with 0 < i < arr.length - 1 such that:
+ *
+ * - arr[0] < arr[1] < ... < arr[i - 1] < arr[i]
+ *
+ * - arr[i] > arr[i + 1] > ... > arr[arr.length - 1]
+ *
+ * Given a mountain array mountainArr, return the minimum index such that mountainArr.get(index) == target.
+ * If such an index does not exist, return -1.
+ *
+ * You cannot access the mountain array directly. You may only access the array using a MountainArray interface:
+ *
+ * - MountainArray.get(k) returns the element of the array at index k (0-indexed).
+ *
+ * - MountainArray.length() returns the length of the array.
+ *
+ * Submissions making more than 100 calls to MountainArray.get will be judged Wrong Answer. Also, any
+ * solutions that attempt to circumvent the judge will result in disqualification.
+ *
+ * Example 1:
+ *
+ * Input: mountainArr = [1,2,3,4,5,3,1], target = 3
+ * Output: 2
+ * Explanation: 3 exists in the array, at index=2 and index=5. Return the minimum index, which is 2.
+ *
+ * Example 2:
+ *
+ * Input: mountainArr = [0,1,2,4,2,1], target = 3
+ * Output: -1
+ * Explanation: 3 does not exist in the array, so we return -1.
+ *
+ * Constraints:
+ *
+ * - 3 <= mountainArr.length() <= 10^4
+ *
+ * - 0 <= target <= 10^9
+ *
+ * - 0 <= mountainArr.get(index) <= 10^9
+ */
+public class Solution1095_FindInMountainArray_Approach3 {
+    public int findInMountainArray(int target, MountainArray mountainArr) {
+        // Save the length of the mountain array
+        int length = mountainArr.length();
+
+        // 1. Find the index of the peak element
+        int low = 1;
+        int high = length - 2;
+        while (low != high) {
+            int testIndex = (low + high) >> 1;
+            int curr = mountainArr.get(testIndex);
+            int next = mountainArr.get(testIndex + 1);
+            
+            if (curr < next) {
+                if (curr == target) {
+                    return testIndex;
+                }
+                if (next == target) {
+                    return testIndex + 1;
+                }
+                low = testIndex + 1;
+            } else {
+                high = testIndex;
+            }
+        }
+        int peakIndex = low;
+
+        // 2. Search in the strictly increasing part of the array
+        // If found, will be returned in the loop itself.
+        low = 0;
+        high = peakIndex;
+        while (low <= high) {
+            int testIndex = (low + high) >> 1;
+            int curr = mountainArr.get(testIndex);
+                
+            if (curr == target) {
+                return testIndex;
+            } else if (curr < target) {
+                low = testIndex + 1;
+            } else {
+                high = testIndex - 1;
+            }
+        }
+
+        // 3. Search in the strictly decreasing part of the array
+        // If found, will be returned in the loop itself.
+        low = peakIndex + 1;
+        high = length - 1;
+        while (low <= high) {
+            int testIndex = (low + high) >> 1;
+            int curr = mountainArr.get(testIndex);
+                
+            if (curr == target) {
+                return testIndex;
+            } else if (curr > target) {
+                low = testIndex + 1;
+            } else {
+                high = testIndex - 1;
+            }
+        }
+
+        // Target is not present in the mountain array
+        return -1;
+    }
+}

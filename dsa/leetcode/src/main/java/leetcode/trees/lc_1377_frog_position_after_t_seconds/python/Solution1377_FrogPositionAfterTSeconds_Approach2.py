@@ -1,0 +1,29 @@
+# Problem: Frog Position After T Seconds
+# Approach: Frog Position After T Seconds — BFS/DFS & Probability Distribution Simulation.
+# Source: https://leetcode.com/problems/frog-position-after-t-seconds/
+
+from __future__ import annotations
+import bisect, collections, functools, heapq, itertools, math
+from collections import Counter, defaultdict, deque
+from typing import *
+
+
+class Solution1377_FrogPositionAfterTSeconds_Approach2:
+    def frogPosition(self, n: int, edges: List[List[int]], t: int, target: int) -> float:
+        nei = collections.defaultdict(set)
+        for a, b in edges:
+            nei[a].add(b)
+            nei[b].add(a)
+
+        visited, res = set(), 0.
+        def dfs(leaf_id, p, time):
+            nonlocal res
+            if time >= t:
+                if leaf_id == target: res = p
+                return
+            visited.add(leaf_id)
+            neighbors = nei[leaf_id] - visited
+            for n in neighbors or [leaf_id]:
+                dfs(n, p / (len(neighbors) or 1), time + 1)
+        dfs(1, 1, 0)
+        return res

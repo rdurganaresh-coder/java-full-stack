@@ -1,0 +1,48 @@
+SHEET ROWS NOT PROCESSED: 15
+Sheet: GeeksForgeeksUpdated.xlsx
+======================================================================
+
+1. line 2: duplicate URL (sheet Binary-Search-Tree)
+   AVL Tree | Set 1 (Insertion) -> https://www.geeksforgeeks.org/avl-tree-set-1-insertion/
+
+2. line 13: duplicate URL (sheet Binary-Search-Tree)
+   Check given array of size n can represent BST of n levels or not -> https://www.geeksforgeeks.org/check-given-array-of-size-n-can-represent-bst-of-n-levels-or-not/
+
+3. line 33: duplicate URL (sheet Binary-Search-Tree)
+   Count greater nodes in AVL tree -> https://www.geeksforgeeks.org/count-greater-nodes-in-avl-tree/
+
+4. line 37: duplicate URL (sheet Binary-Search-Tree)
+   Euler Tour | Subtree Sum using Segment Tree -> https://www.geeksforgeeks.org/euler-tour-subtree-sum-using-segment-tree/
+
+5. line 52: duplicate URL (sheet Binary-Search-Tree)
+   How to check if a given array represents a Binary Heap? -> https://www.geeksforgeeks.org/how-to-check-if-a-given-array-represents-a-binary-heap/
+
+6. line 62: duplicate URL (sheet Binary-Search-Tree)
+   K’th largest element in a stream -> https://www.geeksforgeeks.org/kth-largest-element-in-a-stream/
+
+7. line 70: duplicate URL (sheet Binary-Search-Tree)
+   Maximum Unique Element in every subarray of size K -> https://www.geeksforgeeks.org/maximum-unique-element-every-subarray-size-k/
+
+8. line 74: duplicate URL (sheet Binary-Search-Tree)
+   Minimum Possible value of |ai + aj – k| for given array and k. -> https://www.geeksforgeeks.org/minimum-possible-value-ai-aj-k-given-array-k/
+
+9. line 75: duplicate URL (sheet Binary-Search-Tree)
+   Next Greater Element | Set-2 -> https://www.geeksforgeeks.org/next-greater-element-set-2/
+
+10. line 82: duplicate URL (sheet Binary-Search-Tree)
+   Rank of an element in a stream -> https://www.geeksforgeeks.org/rank-element-stream/
+
+11. line 83: duplicate URL (sheet Binary-Search-Tree)
+   Reallocation of elements based on Locality of Reference -> https://www.geeksforgeeks.org/reallocation-of-elements-based-on-locality-of-reference/
+
+12. line 85: duplicate URL (sheet Binary-Search-Tree)
+   Red-Black Tree | Set 2 (Insert) -> https://www.geeksforgeeks.org/red-black-tree-set-2-insert/
+
+13. line 88: duplicate URL (sheet Binary-Search-Tree)
+   Replace every element with the least greater element on its right -> https://www.geeksforgeeks.org/replace-every-element-with-the-least-greater-element-on-its-right/
+
+14. line 92: duplicate URL (sheet Binary-Search-Tree)
+   Self-Balancing-Binary-Search-Trees (Comparisons) -> https://www.geeksforgeeks.org/self-balancing-binary-search-trees-comparisons/
+
+15. line 100: duplicate URL (sheet Binary-Search-Tree)
+   Subarray whose sum is closest to K -> https://www.geeksforgeeks.org/subarray-whose-sum-is-closest-to-k/

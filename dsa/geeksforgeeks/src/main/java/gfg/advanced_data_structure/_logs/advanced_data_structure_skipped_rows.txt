@@ -1,0 +1,78 @@
+SHEET ROWS NOT PROCESSED: 25
+Sheet: GeeksForgeeksUpdated.xlsx
+======================================================================
+
+1. line 6: duplicate URL (sheet Advanced-Data-Structure)
+   Array range queries for elements with frequency same as value -> https://www.geeksforgeeks.org/array-range-queries-elements-frequency-value/
+
+2. line 27: duplicate URL (sheet Advanced-Data-Structure)
+   Count Inversions of size three in a given array -> https://www.geeksforgeeks.org/count-inversions-of-size-three-in-a-give-array/
+
+3. line 29: duplicate URL (sheet Advanced-Data-Structure)
+   Count elements which divide all numbers in range L-R -> https://www.geeksforgeeks.org/count-elements-which-divide-all-numbers-in-range-l-r/
+
+4. line 31: duplicate URL (sheet Advanced-Data-Structure)
+   Count inversion pairs in a matrix -> https://www.geeksforgeeks.org/count-inversion-pairs-matrix/
+
+5. line 34: duplicate URL (sheet Advanced-Data-Structure)
+   Count number of smallest elements in given range -> https://www.geeksforgeeks.org/count-number-of-smallest-elements-in-given-range/
+
+6. line 35: duplicate URL (sheet Advanced-Data-Structure)
+   Count of distinct substrings of a string using Suffix Array -> https://www.geeksforgeeks.org/count-distinct-substrings-string-using-suffix-array/
+
+7. line 36: duplicate URL (sheet Advanced-Data-Structure)
+   Count of distinct substrings of a string using Suffix Trie -> https://www.geeksforgeeks.org/count-distinct-substrings-string-using-suffix-trie/
+
+8. line 45: duplicate URL (sheet Advanced-Data-Structure)
+   Difference Array | Range update query in O(1) -> https://www.geeksforgeeks.org/difference-array-range-update-query-o1/
+
+9. line 48: duplicate URL (sheet Advanced-Data-Structure)
+   Dope Vector -> https://www.geeksforgeeks.org/dope-vector-gap-buffer-arrays/
+
+10. line 54: duplicate URL (sheet Advanced-Data-Structure)
+   Euler Tour | Subtree Sum using Segment Tree -> https://www.geeksforgeeks.org/euler-tour-subtree-sum-using-segment-tree/
+
+11. line 62: duplicate URL (sheet Advanced-Data-Structure)
+   Find pair of rows in a binary matrix that has maximum bit difference -> https://www.geeksforgeeks.org/find-pair-rows-binary-matrix-maximum-bit-difference/
+
+12. line 67: duplicate URL (sheet Advanced-Data-Structure)
+   Find whether a subarray is in form of a mountain or not -> https://www.geeksforgeeks.org/find-whether-subarray-form-mountain-not/
+
+13. line 79: duplicate URL (sheet Advanced-Data-Structure)
+   How to design a tiny URL or URL shortener? -> https://www.geeksforgeeks.org/how-to-design-a-tiny-url-or-url-shortener/
+
+14. line 105: duplicate URL (sheet Advanced-Data-Structure)
+   Longest Common Prefix using Trie -> https://www.geeksforgeeks.org/longest-common-prefix-using-trie/
+
+15. line 108: duplicate URL (sheet Advanced-Data-Structure)
+   Maximum Occurrence in a Given Range -> https://www.geeksforgeeks.org/maximum-occurrence-given-range/
+
+16. line 109: duplicate URL (sheet Advanced-Data-Structure)
+   Maximum Subarray Sum in a given Range -> https://www.geeksforgeeks.org/maximum-subarray-sum-given-range/
+
+17. line 118: duplicate URL (sheet Advanced-Data-Structure)
+   Number of primes in a subarray (with updates) -> https://www.geeksforgeeks.org/number-primes-subarray-updates/
+
+18. line 132: duplicate URL (sheet Advanced-Data-Structure)
+   Print unique rows in a given boolean matrix -> https://www.geeksforgeeks.org/print-unique-rows/
+
+19. line 144: duplicate URL (sheet Advanced-Data-Structure)
+   Range and Update Query for Chessboard Pieces -> https://www.geeksforgeeks.org/range-update-query-chessboard-pieces/
+
+20. line 145: duplicate URL (sheet Advanced-Data-Structure)
+   Range query for Largest Sum Contiguous Subarray -> https://www.geeksforgeeks.org/range-query-largest-sum-contiguous-subarray/
+
+21. line 146: duplicate URL (sheet Advanced-Data-Structure)
+   Range sum query using Sparse Table -> https://www.geeksforgeeks.org/range-sum-query-using-sparse-table/
+
+22. line 157: duplicate URL (sheet Advanced-Data-Structure)
+   Segment Tree | Set 1 (Sum of given range) -> https://www.geeksforgeeks.org/segment-tree-set-1-sum-of-given-range/
+
+23. line 171: duplicate URL (sheet Advanced-Data-Structure)
+   Smallest Subarray with given GCD -> https://www.geeksforgeeks.org/smallest-subarray-with-given-gcd/
+
+24. line 176: duplicate URL (sheet Advanced-Data-Structure)
+   Sparse Table -> https://www.geeksforgeeks.org/sparse-table/
+
+25. line 192: duplicate URL (sheet Advanced-Data-Structure)
+   Summed Area Table – Submatrix Summation -> https://www.geeksforgeeks.org/summed-area-table-submatrix-summation/

@@ -1,0 +1,101 @@
+package leetcode.arrays.lc_3105_longest_strictly_increasing_or_strictly_decreasing_subarray.java;
+
+// Problem: Longest Strictly Increasing or Strictly Decreasing Subarray
+// Approach 1/3: Official Editorial #1
+// Source: https://leetcode.com/problems/longest-strictly-increasing-or-strictly-decreasing-subarray/
+
+import java.util.*;
+
+/**
+ * [PROBLEM STATEMENT]
+ * #3105 - Longest Strictly Increasing or Strictly Decreasing Subarray (Easy)
+ *
+ * You are given an array of integers nums. Return the length of the longest subarray of nums which is
+ * either strictly increasing or strictly decreasing.
+ *
+ * Example 1:
+ *
+ * Input: nums = [1,4,3,3,2]
+ *
+ * Output: 2
+ *
+ * Explanation:
+ *
+ * The strictly increasing subarrays of nums are [1], [2], [3], [3], [4], and [1,4].
+ *
+ * The strictly decreasing subarrays of nums are [1], [2], [3], [3], [4], [3,2], and [4,3].
+ *
+ * Hence, we return 2.
+ *
+ * Example 2:
+ *
+ * Input: nums = [3,3,3,3]
+ *
+ * Output: 1
+ *
+ * Explanation:
+ *
+ * The strictly increasing subarrays of nums are [3], [3], [3], and [3].
+ *
+ * The strictly decreasing subarrays of nums are [3], [3], [3], and [3].
+ *
+ * Hence, we return 1.
+ *
+ * Example 3:
+ *
+ * Input: nums = [3,2,1]
+ *
+ * Output: 3
+ *
+ * Explanation:
+ *
+ * The strictly increasing subarrays of nums are [3], [2], and [1].
+ *
+ * The strictly decreasing subarrays of nums are [3], [2], [1], [3,2], [2,1], and [3,2,1].
+ *
+ * Hence, we return 3.
+ *
+ * Constraints:
+ *
+ * - 1 <= nums.length <= 50
+ *
+ * - 1 <= nums[i] <= 50
+ */
+public class Solution3105_LongestStrictlyIncreasingOrStrictlyDecreasingSubarray_Approach1 {
+
+    public int longestMonotonicSubarray(int[] nums) {
+        int maxLength = 0;
+
+        // Find longest strictly increasing subarray
+        for (int start = 0; start < nums.length; start++) {
+            int currLength = 1;
+            for (int pos = start + 1; pos < nums.length; pos++) {
+                // Extend subarray if next element is larger
+                if (nums[pos] > nums[pos - 1]) {
+                    currLength++;
+                } else {
+                    // Break if sequence is not increasing anymore
+                    break;
+                }
+            }
+            maxLength = Math.max(maxLength, currLength);
+        }
+
+        // Find longest strictly decreasing subarray
+        for (int start = 0; start < nums.length; start++) {
+            int currLength = 1;
+            for (int pos = start + 1; pos < nums.length; pos++) {
+                // Extend subarray if next element is smaller
+                if (nums[pos] < nums[pos - 1]) {
+                    currLength++;
+                } else {
+                    // Break if sequence is not decreasing anymore
+                    break;
+                }
+            }
+            maxLength = Math.max(maxLength, currLength);
+        }
+
+        return maxLength; // Return the longer of increasing or decreasing sequences
+    }
+}

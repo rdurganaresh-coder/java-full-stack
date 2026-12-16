@@ -1,0 +1,15 @@
+MISSING / FAILED problems: 0 failed, 1 partial
+Sheet: GeeksForgeeksUpdated.xlsx
+======================================================================
+
+--- FAILED (nothing saved) ---
+
+(none)
+
+
+--- PARTIAL (saved, but something is missing) ---
+
+1. [#2398] Combinations Strings Can Used Dial Given Phone Number
+   Folder: strings/gfg_2398_combinations_strings_can_used_dial_given_phone_number
+   URL:    https://www.geeksforgeeks.org/combinations-strings-can-used-dial-given-phone-number/
+   - No Input/Output examples found in the problem statement (tests have no cases)

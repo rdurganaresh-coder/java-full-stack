@@ -1,0 +1,159 @@
+SHEET ROWS NOT PROCESSED: 52
+Sheet: GeeksForgeeksUpdated.xlsx
+======================================================================
+
+1. line 5: duplicate URL (sheet Competitive-Programming)
+   Array range queries over range queries -> https://www.geeksforgeeks.org/array-range-queries-range-queries/
+
+2. line 6: duplicate URL (sheet Competitive-Programming)
+   Array with GCD of any of its subset belongs to the given array -> https://www.geeksforgeeks.org/array-gcd-subset-belongs-given-array/
+
+3. line 8: duplicate URL (sheet Competitive-Programming)
+   Bit Tricks for Competitive Programming -> https://www.geeksforgeeks.org/bit-tricks-competitive-programming/
+
+4. line 9: duplicate URL (sheet Competitive-Programming)
+   Bits manipulation (Important tactics) -> https://www.geeksforgeeks.org/bits-manipulation-important-tactics/
+
+5. line 17: duplicate URL (sheet Competitive-Programming)
+   Check if concatenation of two strings is balanced or not -> https://www.geeksforgeeks.org/check-if-concatenation-of-two-strings-is-balanced-or-not/
+
+6. line 20: duplicate URL (sheet Competitive-Programming)
+   Check if the last element of array is even or odd after performing a operation p times -> https://www.geeksforgeeks.org/check-last-element-array-even-odd-performing-operation-p-times/
+
+7. line 23: duplicate URL (sheet Competitive-Programming)
+   Combinatorics on ordered trees -> https://www.geeksforgeeks.org/combinatorics-ordered-trees/
+
+8. line 27: duplicate URL (sheet Competitive-Programming)
+   Count inversions of size k in a given array -> https://www.geeksforgeeks.org/count-inversions-of-size-k-in-a-given-array/
+
+9. line 28: duplicate URL (sheet Competitive-Programming)
+   Count number of primes in an array -> https://www.geeksforgeeks.org/count-number-of-primes-in-an-array/
+
+10. line 30: duplicate URL (sheet Competitive-Programming)
+   Count strings with consonants and vowels at alternate position -> https://www.geeksforgeeks.org/count-strings-with-consonants-and-vowels-at-alternate-position/
+
+11. line 31: duplicate URL (sheet Competitive-Programming)
+   Count unique subsequences of length K -> https://www.geeksforgeeks.org/count-unique-subsequences-of-length-k/
+
+12. line 35: duplicate URL (sheet Competitive-Programming)
+   Distinct Prime Factors of Array  Product -> https://www.geeksforgeeks.org/distinct-prime-factors-of-array-product/
+
+13. line 36: duplicate URL (sheet Competitive-Programming)
+   Dynamic Disjoint Set Data Structure for large range values -> https://www.geeksforgeeks.org/dynamic-disjoint-set-data-structure-for-large-range-values/
+
+14. line 38: duplicate URL (sheet Competitive-Programming)
+   Element which occurs consecutively in a given subarray more than or equal to K times -> https://www.geeksforgeeks.org/element-which-occurs-consecutively-in-a-given-subarray-more-than-or-equal-to-k-times/
+
+15. line 39: duplicate URL (sheet Competitive-Programming)
+   Euler tour of Binary Tree -> https://www.geeksforgeeks.org/euler-tour-binary-tree/
+
+16. line 40: duplicate URL (sheet Competitive-Programming)
+   Extended Mo’s Algorithm with ≈ O(1) time complexity -> https://www.geeksforgeeks.org/extended-mos-algorithm-o1-time-complexity/
+
+17. line 44: duplicate URL (sheet Competitive-Programming)
+   Find Nth term (A matrix exponentiation example) -> https://www.geeksforgeeks.org/find-nth-term-a-matrix-exponentiation-example/
+
+18. line 46: duplicate URL (sheet Competitive-Programming)
+   Find if neat arrangement of cups and shelves can be made -> https://www.geeksforgeeks.org/find-neat-arrangement-cups-shelves-can-made/
+
+19. line 50: duplicate URL (sheet Competitive-Programming)
+   Find the number of operations required to make all array elements Equal -> https://www.geeksforgeeks.org/find-the-number-of-operations-required-to-make-all-array-elements-equal/
+
+20. line 51: duplicate URL (sheet Competitive-Programming)
+   Find two numbers from their sum and XOR -> https://www.geeksforgeeks.org/find-two-numbers-sum-xor/
+
+21. line 54: duplicate URL (sheet Competitive-Programming)
+   Frequency Measuring Techniques for Competitive Programming -> https://www.geeksforgeeks.org/frequency-measurement-techniques-for-competitive-programming/
+
+22. line 68: duplicate URL (sheet Competitive-Programming)
+   Inclusion Exclusion principle and programming applications -> https://www.geeksforgeeks.org/inclusion-exclusion-principle-and-programming-applications/
+
+23. line 73: duplicate URL (sheet Competitive-Programming)
+   Knowing the complexity in competitive programming -> https://www.geeksforgeeks.org/knowing-the-complexity-in-competitive-programming/
+
+24. line 74: duplicate URL (sheet Competitive-Programming)
+   LCA for general or n-ary trees  (Sparse Matrix DP approach < O(nlogn), O(logn)>) -> https://www.geeksforgeeks.org/lca-for-general-or-n-ary-trees-sparse-matrix-dp-approach-onlogn-ologn/
+
+25. line 75: duplicate URL (sheet Competitive-Programming)
+   Largest connected component on a grid -> https://www.geeksforgeeks.org/largest-connected-component-on-a-grid/
+
+26. line 78: duplicate URL (sheet Competitive-Programming)
+   Making elements of two arrays same with minimum increment/decrement -> https://www.geeksforgeeks.org/making-elements-of-two-arrays-same-with-minimum-incrementdecrement/
+
+27. line 79: duplicate URL (sheet Competitive-Programming)
+   Matrix Exponentiation -> https://www.geeksforgeeks.org/matrix-exponentiation/
+
+28. line 80: duplicate URL (sheet Competitive-Programming)
+   Maximize the bitwise OR of an array -> https://www.geeksforgeeks.org/maximize-the-bitwise-or-of-an-array/
+
+29. line 83: duplicate URL (sheet Competitive-Programming)
+   Maximum Possible Product in Array after performing given Operations -> https://www.geeksforgeeks.org/maximum-possible-product-in-array-after-performing-given-operations/
+
+30. line 84: duplicate URL (sheet Competitive-Programming)
+   Maximum difference between groups of size two -> https://www.geeksforgeeks.org/maximum-difference-groups-size-two/
+
+31. line 86: duplicate URL (sheet Competitive-Programming)
+   Maximum number of customers that can be satisfied with given quantity -> https://www.geeksforgeeks.org/maximum-number-customers-can-satisfied-given-quantity/
+
+32. line 90: duplicate URL (sheet Competitive-Programming)
+   Minimum difference between groups of size two -> https://www.geeksforgeeks.org/minimum-difference-between-groups-of-size-two/
+
+33. line 91: duplicate URL (sheet Competitive-Programming)
+   Minimum digits to remove to make a number Perfect Square -> https://www.geeksforgeeks.org/required-minimum-digits-remove-number-make-perfect-square/
+
+34. line 93: duplicate URL (sheet Competitive-Programming)
+   Minimum number using set bits of a given number -> https://www.geeksforgeeks.org/minimum-number-using-set-bits-given-number/
+
+35. line 96: duplicate URL (sheet Competitive-Programming)
+   Minimum total cost incurred to reach the last station -> https://www.geeksforgeeks.org/minimum-total-cost-incurred-to-reach-the-last-station/
+
+36. line 105: duplicate URL (sheet Competitive-Programming)
+   Number of days until all chocolates become unhealthy -> https://www.geeksforgeeks.org/number-of-days-until-all-chocolates-become-unhealthy/
+
+37. line 109: duplicate URL (sheet Competitive-Programming)
+   Number of elements greater than K in the range L to R using Fenwick Tree (Offline queries) -> https://www.geeksforgeeks.org/number-of-elements-greater-than-k-in-the-range-l-to-r-using-fenwick-tree-offline-queries/
+
+38. line 113: duplicate URL (sheet Competitive-Programming)
+   Number of prime pairs in an array -> https://www.geeksforgeeks.org/number-of-prime-pairs-in-an-array/
+
+39. line 117: duplicate URL (sheet Competitive-Programming)
+   Ordered Set and GNU C++ PBDS -> https://www.geeksforgeeks.org/ordered-set-gnu-c-pbds/
+
+40. line 122: duplicate URL (sheet Competitive-Programming)
+   Palindromic Tree | Introduction & Implementation -> https://www.geeksforgeeks.org/palindromic-tree-introduction-implementation/
+
+41. line 127: duplicate URL (sheet Competitive-Programming)
+   Prefix Sum Array – Implementation and Applications in Competitive Programming -> https://www.geeksforgeeks.org/prefix-sum-array-implementation-applications-competitive-programming/
+
+42. line 128: duplicate URL (sheet Competitive-Programming)
+   Print all subsequences of a string | Iterative Method -> https://www.geeksforgeeks.org/print-subsequences-string-iterative-method/
+
+43. line 134: duplicate URL (sheet Competitive-Programming)
+   Queries to find distance between two nodes of a Binary tree -> https://www.geeksforgeeks.org/queries-find-distance-two-nodes-binary-tree/
+
+44. line 135: duplicate URL (sheet Competitive-Programming)
+   Queries to find distance between two nodes of a Binary tree  – O(logn) method -> https://www.geeksforgeeks.org/queries-find-distance-two-nodes-binary-tree-ologn-method/
+
+45. line 136: duplicate URL (sheet Competitive-Programming)
+   Queries to find maximum product pair in range with updates -> https://www.geeksforgeeks.org/queries-to-find-maximum-product-pair-in-range-with-updates/
+
+46. line 137: duplicate URL (sheet Competitive-Programming)
+   Querying the number of distinct colors in a subtree of a colored tree using BIT -> https://www.geeksforgeeks.org/querying-the-number-of-distinct-colors-in-a-subtree-of-a-colored-tree-using-bit/
+
+47. line 139: duplicate URL (sheet Competitive-Programming)
+   Range Minimum Query (Square Root Decomposition and Sparse Table) -> https://www.geeksforgeeks.org/range-minimum-query-for-static-array/
+
+48. line 147: duplicate URL (sheet Competitive-Programming)
+   Sqrt (or Square Root) Decomposition | Set 2 (LCA of Tree in O(sqrt(height)) time) -> https://www.geeksforgeeks.org/sqrt-square-root-decomposition-set-2-lca-tree-osqrth-time/
+
+49. line 148: duplicate URL (sheet Competitive-Programming)
+   String transformation using XOR and OR -> https://www.geeksforgeeks.org/string-transformation-using-xor-and-or/
+
+50. line 153: duplicate URL (sheet Competitive-Programming)
+   Sum of f(a[i], a[j]) over all pairs in an array of n integers -> https://www.geeksforgeeks.org/sum-fai-aj-pairs-array-n-integers/
+
+51. line 169: duplicate URL (sheet Competitive-Programming)
+   Two Dimensional Segment Tree | Sub-Matrix Sum -> https://www.geeksforgeeks.org/two-dimensional-segment-tree-sub-matrix-sum/
+
+52. line 172: duplicate URL (sheet Competitive-Programming)
+   Variation in Nim Game -> https://www.geeksforgeeks.org/variation-nim-game/

@@ -1,0 +1,58 @@
+package leetcode.binary_search.lc_2981_find_longest_special_substring_that_occurs_thrice_i.java;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import java.util.*;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Unit tests for {@link Solution2981_FindLongestSpecialSubstringThatOccursThriceI_Approach2}.
+ * Problem: Find Longest Special Substring That Occurs Thrice I - https://leetcode.com/problems/find-longest-special-substring-that-occurs-thrice-i/
+ *
+ * Test cases are generated from the examples in the problem statement.
+ */
+class Solution2981_FindLongestSpecialSubstringThatOccursThriceI_Approach2Test {
+
+    private final Solution2981_FindLongestSpecialSubstringThatOccursThriceI_Approach2 solution = new Solution2981_FindLongestSpecialSubstringThatOccursThriceI_Approach2();
+
+    @Test
+    @DisplayName("Example 1")
+    void example1() {
+        // Input:  s = "aaaa"
+        // Output: 2
+        String s = "aaaa";
+        int expected = 2;
+
+        int actual = solution.maximumLength(s);
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("Example 2")
+    void example2() {
+        // Input:  s = "abcdef"
+        // Output: -1
+        String s = "abcdef";
+        int expected = -1;
+
+        int actual = solution.maximumLength(s);
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("Example 3")
+    void example3() {
+        // Input:  s = "abcaba"
+        // Output: 1
+        String s = "abcaba";
+        int expected = 1;
+
+        int actual = solution.maximumLength(s);
+
+        assertEquals(expected, actual);
+    }
+}

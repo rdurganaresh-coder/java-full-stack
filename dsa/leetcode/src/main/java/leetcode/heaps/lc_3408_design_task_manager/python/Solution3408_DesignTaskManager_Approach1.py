@@ -1,0 +1,37 @@
+# Problem: Design Task Manager
+# Approach: Official Editorial #1
+# Source: https://leetcode.com/problems/design-task-manager/
+
+from __future__ import annotations
+import bisect, collections, functools, heapq, itertools, math
+from collections import Counter, defaultdict, deque
+from typing import *
+
+
+class TaskManager:
+
+    def __init__(self, tasks: List[List[int]]):
+        self.taskInfo = {}
+        self.heap = []
+        for userId, taskId, priority in tasks:
+            self.taskInfo[taskId] = [priority, userId]
+            heappush(self.heap, [-priority, -taskId])
+
+    def add(self, userId: int, taskId: int, priority: int) -> None:
+        self.taskInfo[taskId] = [priority, userId]
+        heappush(self.heap, [-priority, -taskId])
+
+    def edit(self, taskId: int, newPriority: int) -> None:
+        self.taskInfo[taskId][0] = newPriority
+        heappush(self.heap, [-newPriority, -taskId])
+
+    def rmv(self, taskId: int) -> None:
+        self.taskInfo.pop(taskId)
+
+    def execTop(self) -> int:
+        while self.heap:
+            priority, taskId = heappop(self.heap)
+            priority, taskId = -priority, -taskId
+            if priority == self.taskInfo.get(taskId, [-1, -1])[0]:
+                return self.taskInfo.pop(taskId)[1]
+        return -1

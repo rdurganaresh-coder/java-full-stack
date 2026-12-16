@@ -1,0 +1,147 @@
+SHEET ROWS NOT PROCESSED: 48
+Sheet: GeeksForgeeksUpdated.xlsx
+======================================================================
+
+1. line 3: duplicate URL (sheet Bit-Magic)
+   1’s and 2’s complement of a Binary Number -> https://www.geeksforgeeks.org/1s-2s-complement-binary-number/
+
+2. line 5: duplicate URL (sheet Bit-Magic)
+   A backtracking approach to generate n bit Gray Codes -> https://www.geeksforgeeks.org/backtracking-approach-generate-n-bit-gray-codes/
+
+3. line 7: duplicate URL (sheet Bit-Magic)
+   Add minimum number to an array so that the sum becomes even -> https://www.geeksforgeeks.org/add-minimum-number-to-an-array-so-that-the-sum-becomes-even/
+
+4. line 33: duplicate URL (sheet Bit-Magic)
+   Calculate the total fine to be collected -> https://www.geeksforgeeks.org/calculate-the-total-fine-to-be-collected/
+
+5. line 62: duplicate URL (sheet Bit-Magic)
+   Check if bitwise AND of any subset is power of two -> https://www.geeksforgeeks.org/check-bitwise-subset-power-two/
+
+6. line 71: duplicate URL (sheet Bit-Magic)
+   Check in binary array the number represented by a subarray is odd or even -> https://www.geeksforgeeks.org/check-binary-array-number-represented-subarray-odd-even/
+
+7. line 90: duplicate URL (sheet Bit-Magic)
+   Construct an array from XOR of all elements of array except element at same index -> https://www.geeksforgeeks.org/construct-an-array-from-xor-of-all-elements-of-array-except-element-at-same-index/
+
+8. line 95: duplicate URL (sheet Bit-Magic)
+   Count all pairs with given XOR -> https://www.geeksforgeeks.org/count-pairs-given-xor/
+
+9. line 96: duplicate URL (sheet Bit-Magic)
+   Count inversions in an array | Set 3 (Using BIT) -> https://www.geeksforgeeks.org/count-inversions-array-set-3-using-bit/
+
+10. line 103: duplicate URL (sheet Bit-Magic)
+   Count pairs in an array which have at least one digit common -> https://www.geeksforgeeks.org/count-pairs-array-least-one-digit-common/
+
+11. line 105: duplicate URL (sheet Bit-Magic)
+   Count pairs with Bitwise OR as Even number -> https://www.geeksforgeeks.org/count-pairs-with-bitwise-or-as-even-number/
+
+12. line 107: duplicate URL (sheet Bit-Magic)
+   Count pairs with Odd XOR -> https://www.geeksforgeeks.org/count-pairs-odd-xor/
+
+13. line 142: duplicate URL (sheet Bit-Magic)
+   Find Duplicates of array using bit array -> https://www.geeksforgeeks.org/find-duplicates-of-array-using-bit-array/
+
+14. line 146: duplicate URL (sheet Bit-Magic)
+   Find Unique pair in an array with pairs of numbers -> https://www.geeksforgeeks.org/find-unique-pair-array-pairs-numbers/
+
+15. line 148: duplicate URL (sheet Bit-Magic)
+   Find even occurring elements in an array of limited range -> https://www.geeksforgeeks.org/find-even-occurring-elements-array-limited-range/
+
+16. line 150: duplicate URL (sheet Bit-Magic)
+   Find largest element from array without using conditional operator -> https://www.geeksforgeeks.org/find-largest-element-array-without-using-conditional-operator/
+
+17. line 152: duplicate URL (sheet Bit-Magic)
+   Find missing number in another array which is shuffled copy -> https://www.geeksforgeeks.org/find-missing-number-another-array-shuffled-copy/
+
+18. line 155: duplicate URL (sheet Bit-Magic)
+   Find number of pairs in an array such that their XOR is 0 -> https://www.geeksforgeeks.org/find-number-pairs-array-xor-0/
+
+19. line 160: duplicate URL (sheet Bit-Magic)
+   Find the Number Occurring Odd Number of Times -> https://www.geeksforgeeks.org/find-the-number-occurring-odd-number-of-times/
+
+20. line 161: duplicate URL (sheet Bit-Magic)
+   Find the element that appears once -> https://www.geeksforgeeks.org/find-the-element-that-appears-once/
+
+21. line 163: duplicate URL (sheet Bit-Magic)
+   Find the maximum subarray XOR in a given array -> https://www.geeksforgeeks.org/find-the-maximum-subarray-xor-in-a-given-array/
+
+22. line 164: duplicate URL (sheet Bit-Magic)
+   Find the maximum subset XOR of a given set -> https://www.geeksforgeeks.org/find-maximum-subset-xor-given-set/
+
+23. line 198: duplicate URL (sheet Bit-Magic)
+   Leftover element after performing alternate Bitwise OR and Bitwise XOR operations on adjacent pairs -> https://www.geeksforgeeks.org/leftover-element-performing-alternate-bitwise-bitwise-xor-operations-adjacent-pairs/
+
+24. line 200: duplicate URL (sheet Bit-Magic)
+   Levelwise Alternating OR and XOR operations in Segment Tree -> https://www.geeksforgeeks.org/levelwise-alternating-xor-operations-segment-tree/
+
+25. line 205: duplicate URL (sheet Bit-Magic)
+   Maximize the bitwise OR of an array -> https://www.geeksforgeeks.org/maximize-the-bitwise-or-of-an-array/
+
+26. line 208: duplicate URL (sheet Bit-Magic)
+   Maximum AND value of a pair in an array -> https://www.geeksforgeeks.org/maximum-value-pair-array/
+
+27. line 209: duplicate URL (sheet Bit-Magic)
+   Maximum OR sum of sub-arrays of two different arrays -> https://www.geeksforgeeks.org/maximum-sum-sub-arrays-two-different-arrays/
+
+28. line 213: duplicate URL (sheet Bit-Magic)
+   Maximum set bit sum in array without considering adjacent elements -> https://www.geeksforgeeks.org/maximum-set-bit-sum-in-array-without-considering-adjacent-elements/
+
+29. line 221: duplicate URL (sheet Bit-Magic)
+   Minimum flips to make all 1s in left and 0s in right | Set 1 (Using Bitmask) -> https://www.geeksforgeeks.org/minimum-flips-make-1s-left-0s-right-set-1-using-bitmask/
+
+30. line 237: duplicate URL (sheet Bit-Magic)
+   Number of unique triplets whose XOR is zero -> https://www.geeksforgeeks.org/number-unique-triplets-whose-xor-zero/
+
+31. line 238: duplicate URL (sheet Bit-Magic)
+   Number whose XOR sum with given array is a given number k -> https://www.geeksforgeeks.org/number-whose-xor-sum-given-array-given-number-k/
+
+32. line 258: duplicate URL (sheet Bit-Magic)
+   Print all the combinations of N elements by changing sign such that their sum is divisible by M -> https://www.geeksforgeeks.org/print-all-the-combinations-of-n-elements-by-changing-sign-such-that-their-sum-is-divisible-by-m/
+
+33. line 275: duplicate URL (sheet Bit-Magic)
+   Queries on XOR of XORs of all subarrays -> https://www.geeksforgeeks.org/queries-on-xor-of-xors-of-all-subarrays/
+
+34. line 277: duplicate URL (sheet Bit-Magic)
+   Range query for count of set bits -> https://www.geeksforgeeks.org/range-query-for-count-of-set-bits/
+
+35. line 280: duplicate URL (sheet Bit-Magic)
+   Reverse an array without using subtract sign ‘-‘ anywhere in the code -> https://www.geeksforgeeks.org/reverse-array-without-using-subtract-sign-anywhere-code/
+
+36. line 297: duplicate URL (sheet Bit-Magic)
+   Space optimization using bit manipulations -> https://www.geeksforgeeks.org/space-optimization-using-bit-manipulations/
+
+37. line 299: duplicate URL (sheet Bit-Magic)
+   Subset sum queries using bitset -> https://www.geeksforgeeks.org/subset-sum-queries-using-bitset/
+
+38. line 304: duplicate URL (sheet Bit-Magic)
+   Sum of XOR of all pairs in an array -> https://www.geeksforgeeks.org/sum-xor-pairs-array/
+
+39. line 305: duplicate URL (sheet Bit-Magic)
+   Sum of XOR of sum of all pairs in an array -> https://www.geeksforgeeks.org/sum-of-xor-of-sum-of-all-pairs-in-an-array/
+
+40. line 307: duplicate URL (sheet Bit-Magic)
+   Sum of bit differences among all pairs -> https://www.geeksforgeeks.org/sum-of-bit-differences-among-all-pairs/
+
+41. line 308: duplicate URL (sheet Bit-Magic)
+   Sum of bitwise AND of all possible subsets of given set -> https://www.geeksforgeeks.org/sum-bitwise-possible-subsets-given-set/
+
+42. line 309: duplicate URL (sheet Bit-Magic)
+   Sum of bitwise OR of all possible subsets of given set -> https://www.geeksforgeeks.org/sum-of-bitwise-or-of-all-possible-subsets-of-given-set/
+
+43. line 310: duplicate URL (sheet Bit-Magic)
+   Sum of bitwise OR of all subarrays -> https://www.geeksforgeeks.org/sum-of-bitwise-or-of-all-subarrays/
+
+44. line 330: duplicate URL (sheet Bit-Magic)
+   Two odd occurring elements in an array where all other occur even times -> https://www.geeksforgeeks.org/two-odd-occurring-elements-array-occur-even-times/
+
+45. line 331: duplicate URL (sheet Bit-Magic)
+   Unique element in an array where all elements occur k times except one -> https://www.geeksforgeeks.org/find-unique-element-element-occurs-k-times-except-one/
+
+46. line 337: duplicate URL (sheet Bit-Magic)
+   Ways to split array into two groups of same XOR value -> https://www.geeksforgeeks.org/ways-split-array-two-groups-xor-value/
+
+47. line 346: duplicate URL (sheet Bit-Magic)
+   XOR of Sum of every possible pair of an array -> https://www.geeksforgeeks.org/xor-sum-every-possible-pair-array/
+
+48. line 347: duplicate URL (sheet Bit-Magic)
+   XOR of all subarray XORs | Set 2 -> https://www.geeksforgeeks.org/xor-subarray-xors-set-2/

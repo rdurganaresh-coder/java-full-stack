@@ -1,0 +1,17 @@
+PROCESSED OK: 3 new, 0 already existed
+Sheet: GeeksForgeeksUpdated.xlsx
+======================================================================
+
+1. [#1] 1s 2s Complement Binary Number
+   Folder: arrays/gfg_0001_1s_2s_complement_binary_number
+   URL:    https://www.geeksforgeeks.org/1s-2s-complement-binary-number/
+
+2. [#2] A Boolean Matrix Question
+   Folder: arrays/gfg_0002_a_boolean_matrix_question
+   URL:    https://www.geeksforgeeks.org/a-boolean-matrix-question/
+
+3. [#3] A Product Array Puzzle
+   Folder: arrays/gfg_0003_a_product_array_puzzle
+   URL:    https://www.geeksforgeeks.org/a-product-array-puzzle/
+
+--- already existed (skipped) ---

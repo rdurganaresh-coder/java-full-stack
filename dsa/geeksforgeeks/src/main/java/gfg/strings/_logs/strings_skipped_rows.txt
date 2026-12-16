@@ -1,0 +1,390 @@
+SHEET ROWS NOT PROCESSED: 129
+Sheet: GeeksForgeeksUpdated.xlsx
+======================================================================
+
+1. line 1: duplicate URL (sheet Strings)
+   1’s and 2’s complement of a Binary Number -> https://www.geeksforgeeks.org/1s-2s-complement-binary-number/
+
+2. line 4: duplicate URL (sheet Strings)
+   Add two numbers represented by two arrays -> https://www.geeksforgeeks.org/add-two-numbers-represented-by-two-arrays/
+
+3. line 6: duplicate URL (sheet Strings)
+   All possible strings of any length that can be formed from a given string -> https://www.geeksforgeeks.org/possible-strings-length-can-formed-given-string/
+
+4. line 13: duplicate URL (sheet Strings)
+   Array of Strings in C++ (3 Different Ways to Create) -> https://www.geeksforgeeks.org/array-strings-c-3-different-ways-create/
+
+5. line 20: duplicate URL (sheet Strings)
+   Binary representation of previous number -> https://www.geeksforgeeks.org/binary-representation-previous-number/
+
+6. line 22: duplicate URL (sheet Strings)
+   Boggle | Set 2 (Using Trie) -> https://www.geeksforgeeks.org/boggle-set-2-using-trie/
+
+7. line 26: duplicate URL (sheet Strings)
+   Burrows – Wheeler Data Transform Algorithm -> https://www.geeksforgeeks.org/burrows-wheeler-data-transform-algorithm/
+
+8. line 40: duplicate URL (sheet Strings)
+   Case conversion (Lower to Upper and Vice Versa) of a string using BitWise operators in C/C++ -> https://www.geeksforgeeks.org/case-conversion-lower-upper-vice-versa-string-using-bitwise-operators-cc/
+
+9. line 46: duplicate URL (sheet Strings)
+   Check divisibility of binary string by 2^k -> https://www.geeksforgeeks.org/check-divisibility-binary-string-2k/
+
+10. line 49: duplicate URL (sheet Strings)
+   Check for balanced parentheses in an expression | O(1) space -> https://www.geeksforgeeks.org/check-balanced-parentheses-expression-o1-space/
+
+11. line 51: duplicate URL (sheet Strings)
+   Check if a binary string contains all permutations of length k -> https://www.geeksforgeeks.org/check-if-a-binary-string-contains-all-permutations-of-length-k/
+
+12. line 59: duplicate URL (sheet Strings)
+   Check if a given string is sum-string -> https://www.geeksforgeeks.org/check-given-string-sum-string/
+
+13. line 60: duplicate URL (sheet Strings)
+   Check if a grid can become row-wise and column-wise sorted after adjacent swaps -> https://www.geeksforgeeks.org/check-grid-can-become-row-wise-column-wise-sorted-adjacent-swaps/
+
+14. line 76: duplicate URL (sheet Strings)
+   Check if actual binary representation of a number is palindrome -> https://www.geeksforgeeks.org/check-actual-binary-representation-number-palindrome/
+
+15. line 77: duplicate URL (sheet Strings)
+   Check if all occurrences of a character appear together -> https://www.geeksforgeeks.org/check-occurrences-character-appear-together/
+
+16. line 78: duplicate URL (sheet Strings)
+   Check if all rows of a matrix are circular rotations of each other -> https://www.geeksforgeeks.org/check-rows-matrix-circular-rotations/
+
+17. line 79: duplicate URL (sheet Strings)
+   Check if an encoding represents a unique binary string -> https://www.geeksforgeeks.org/check-encoding-represents-unique-binary-string/
+
+18. line 81: duplicate URL (sheet Strings)
+   Check if any permutation of a large number is divisible by 8 -> https://www.geeksforgeeks.org/check-if-any-permutation-of-a-large-number-is-divisible-by-8/
+
+19. line 90: duplicate URL (sheet Strings)
+   Check if it is possible to convert one string into another with given constraints -> https://www.geeksforgeeks.org/check-if-it-is-possible-to-convert-one-string-into-another/
+
+20. line 98: duplicate URL (sheet Strings)
+   Check if the given string of words can be formed from words present in the dictionary -> https://www.geeksforgeeks.org/check-if-the-given-string-of-words-can-be-formed-from-words-present-in-the-dictionary/
+
+21. line 106: duplicate URL (sheet Strings)
+   Check whether K-th bit is set or not -> https://www.geeksforgeeks.org/check-whether-k-th-bit-set-not/
+
+22. line 108: duplicate URL (sheet Strings)
+   Check whether a given number is even or odd -> https://www.geeksforgeeks.org/check-whether-given-number-even-odd/
+
+23. line 112: duplicate URL (sheet Strings)
+   Check whether second string can be formed from characters of first string -> https://www.geeksforgeeks.org/check-whether-second-string-can-formed-first-string-using-count-array/
+
+24. line 133: duplicate URL (sheet Strings)
+   Convert a String to Integer Array in C/C++ -> https://www.geeksforgeeks.org/convert-a-string-to-integer-array-in-c-c/
+
+25. line 137: duplicate URL (sheet Strings)
+   Convert decimal fraction to binary number -> https://www.geeksforgeeks.org/convert-decimal-fraction-binary-number/
+
+26. line 151: duplicate URL (sheet Strings)
+   Count binary strings with twice zeros in first half -> https://www.geeksforgeeks.org/count-binary-strings-twice-zeros-first-half/
+
+27. line 154: duplicate URL (sheet Strings)
+   Count maximum-length palindromes in a String -> https://www.geeksforgeeks.org/count-maximum-length-palindromes-string/
+
+28. line 155: duplicate URL (sheet Strings)
+   Count number of equal pairs in a string -> https://www.geeksforgeeks.org/number-equal-pairs-string/
+
+29. line 156: duplicate URL (sheet Strings)
+   Count number of strings (made of R, G and B) using given combination -> https://www.geeksforgeeks.org/count-number-of-strings-made-of-r-g-and-b-using-given-combination/
+
+30. line 162: duplicate URL (sheet Strings)
+   Count of distinct substrings of a string using Suffix Array -> https://www.geeksforgeeks.org/count-distinct-substrings-string-using-suffix-array/
+
+31. line 163: duplicate URL (sheet Strings)
+   Count of distinct substrings of a string using Suffix Trie -> https://www.geeksforgeeks.org/count-distinct-substrings-string-using-suffix-trie/
+
+32. line 164: duplicate URL (sheet Strings)
+   Count of number of given string in 2D character array -> https://www.geeksforgeeks.org/find-count-number-given-string-present-2d-character-array/
+
+33. line 178: duplicate URL (sheet Strings)
+   Count strings with consonants and vowels at alternate position -> https://www.geeksforgeeks.org/count-strings-with-consonants-and-vowels-at-alternate-position/
+
+34. line 190: duplicate URL (sheet Strings)
+   Counting k-mers via Suffix Array -> https://www.geeksforgeeks.org/counting-k-mers-via-suffix-array/
+
+35. line 198: duplicate URL (sheet Strings)
+   Determine if a string has all Unique Characters -> https://www.geeksforgeeks.org/determine-string-unique-characters/
+
+36. line 203: duplicate URL (sheet Strings)
+   Distinct permutations of the string | Set 2 -> https://www.geeksforgeeks.org/distinct-permutations-string-set-2/
+
+37. line 208: duplicate URL (sheet Strings)
+   Dynamic Programming | Wildcard Pattern Matching  | Linear Time and Constant Space -> https://www.geeksforgeeks.org/dynamic-programming-wildcard-pattern-matching-linear-time-constant-space/
+
+38. line 211: duplicate URL (sheet Strings)
+   Efficient method for 2’s complement of a binary string -> https://www.geeksforgeeks.org/efficient-method-2s-complement-binary-string/
+
+39. line 212: duplicate URL (sheet Strings)
+   Efficiently check if a string has duplicates without using any additional data structure -> https://www.geeksforgeeks.org/efficiently-check-string-duplicates-without-using-additional-data-structure/
+
+40. line 213: duplicate URL (sheet Strings)
+   Efficiently find first repeated character in a string without using any additional data structure in one traversal -> https://www.geeksforgeeks.org/efficiently-find-first-repeated-character-string-without-using-additional-data-structure-one-traversal/
+
+41. line 218: duplicate URL (sheet Strings)
+   Evaluate an array expression with numbers, + and – -> https://www.geeksforgeeks.org/evaluate-an-array-expression-with-numbers-and/
+
+42. line 223: duplicate URL (sheet Strings)
+   Factorial of a large number -> https://www.geeksforgeeks.org/factorial-large-number/
+
+43. line 236: duplicate URL (sheet Strings)
+   Find an equal point in a string of brackets -> https://www.geeksforgeeks.org/find-equal-point-string-brackets/
+
+44. line 241: duplicate URL (sheet Strings)
+   Find if an array contains a string with one mismatch -> https://www.geeksforgeeks.org/find-array-contains-string-one-mismatch/
+
+45. line 254: duplicate URL (sheet Strings)
+   Find n-th lexicographically permutation of a string | Set 2 -> https://www.geeksforgeeks.org/find-n-th-lexicographically-permutation-string-set-2/
+
+46. line 257: duplicate URL (sheet Strings)
+   Find one extra character in a string -> https://www.geeksforgeeks.org/find-one-extra-character-string/
+
+47. line 264: duplicate URL (sheet Strings)
+   Find the arrangement of queue at given time -> https://www.geeksforgeeks.org/find-arrangement-queue-given-time/
+
+48. line 270: duplicate URL (sheet Strings)
+   Find the maximum subarray XOR in a given array -> https://www.geeksforgeeks.org/find-the-maximum-subarray-xor-in-a-given-array/
+
+49. line 271: duplicate URL (sheet Strings)
+   Find the missing element in an array of integers represented in binary format -> https://www.geeksforgeeks.org/find-the-missing-element-in-an-array-of-integers-represented-in-binary-format/
+
+50. line 285: duplicate URL (sheet Strings)
+   Form minimum number from given sequence -> https://www.geeksforgeeks.org/form-minimum-number-from-given-sequence/
+
+51. line 288: duplicate URL (sheet Strings)
+   Frequency Measuring Techniques for Competitive Programming -> https://www.geeksforgeeks.org/frequency-measurement-techniques-for-competitive-programming/
+
+52. line 297: duplicate URL (sheet Strings)
+   Generate n-bit Gray Codes -> https://www.geeksforgeeks.org/given-a-number-n-generate-bit-patterns-from-0-to-2n-1-so-that-successive-patterns-differ-by-one-bit/
+
+53. line 298: duplicate URL (sheet Strings)
+   Generate permutations with only adjacent swaps allowed -> https://www.geeksforgeeks.org/generate-permutations-adjacent-swaps-allowed/
+
+54. line 303: duplicate URL (sheet Strings)
+   Given a binary string, count number of substrings that start and end with 1. -> https://www.geeksforgeeks.org/given-binary-string-count-number-substrings-start-end-1/
+
+55. line 306: duplicate URL (sheet Strings)
+   Given a number, find the next smallest palindrome -> https://www.geeksforgeeks.org/given-a-number-find-next-smallest-palindrome-larger-than-this-number/
+
+56. line 309: duplicate URL (sheet Strings)
+   Given a sequence of words, print all anagrams together | Set 2 -> https://www.geeksforgeeks.org/given-a-sequence-of-words-print-all-anagrams-together-set-2/
+
+57. line 321: duplicate URL (sheet Strings)
+   How to design a tiny URL or URL shortener? -> https://www.geeksforgeeks.org/how-to-design-a-tiny-url-or-url-shortener/
+
+58. line 322: duplicate URL (sheet Strings)
+   How to find Lexicographically previous permutation? -> https://www.geeksforgeeks.org/lexicographically-previous-permutation-in-c/
+
+59. line 324: duplicate URL (sheet Strings)
+   How to turn off a particular bit in a number? -> https://www.geeksforgeeks.org/how-to-turn-off-a-particular-bit-in-a-number/
+
+60. line 351: duplicate URL (sheet Strings)
+   Length of Longest sub-string that can be removed -> https://www.geeksforgeeks.org/length-longest-sub-string-can-make-removed/
+
+61. line 357: duplicate URL (sheet Strings)
+   Length of the smallest sub-string consisting of maximum distinct characters -> https://www.geeksforgeeks.org/length-smallest-sub-string-consisting-maximum-distinct-characters/
+
+62. line 358: duplicate URL (sheet Strings)
+   Lexicographic rank of a string -> https://www.geeksforgeeks.org/lexicographic-rank-of-a-string/
+
+63. line 359: duplicate URL (sheet Strings)
+   Lexicographic rank of a string using STL -> https://www.geeksforgeeks.org/lexicographic-rank-string-using-stl/
+
+64. line 380: duplicate URL (sheet Strings)
+   Longest Common Extension / LCE | Set 2 ( Reduction to RMQ) -> https://www.geeksforgeeks.org/longest-common-extension-lce-set-2-reduction-rmq/
+
+65. line 382: duplicate URL (sheet Strings)
+   Longest Common Prefix Matching | Set-6 -> https://www.geeksforgeeks.org/longest-common-prefix-matching-set-6/
+
+66. line 384: duplicate URL (sheet Strings)
+   Longest Common Prefix using Character by Character Matching -> https://www.geeksforgeeks.org/longest-common-prefix-using-character-by-character-matching/
+
+67. line 388: duplicate URL (sheet Strings)
+   Longest Common Prefix using Trie -> https://www.geeksforgeeks.org/longest-common-prefix-using-trie/
+
+68. line 389: duplicate URL (sheet Strings)
+   Longest Common Prefix using Word by Word Matching -> https://www.geeksforgeeks.org/longest-common-prefix-using-word-by-word-matching/
+
+69. line 402: duplicate URL (sheet Strings)
+   Longest common subsequence with permutations allowed -> https://www.geeksforgeeks.org/longest-common-subsequence-with-permutations-allowed/
+
+70. line 411: duplicate URL (sheet Strings)
+   Longest substring having K distinct vowels -> https://www.geeksforgeeks.org/longest-substring-having-k-distinct-vowels/
+
+71. line 421: duplicate URL (sheet Strings)
+   Manacher’s Algorithm – Linear Time Longest Palindromic Substring – Part 1 -> https://www.geeksforgeeks.org/manachers-algorithm-linear-time-longest-palindromic-substring-part-1/
+
+72. line 447: duplicate URL (sheet Strings)
+   Minimize number of unique characters in string -> https://www.geeksforgeeks.org/minimize-number-unique-characters-string/
+
+73. line 452: duplicate URL (sheet Strings)
+   Minimum Word Break -> https://www.geeksforgeeks.org/minimum-word-break/
+
+74. line 453: duplicate URL (sheet Strings)
+   Minimum bit changes in Binary Circular array to reach a index -> https://www.geeksforgeeks.org/minimum-bit-changes-binary-circular-array-reach-index/
+
+75. line 477: duplicate URL (sheet Strings)
+   Minimum rooms for m events of n batches with given schedule -> https://www.geeksforgeeks.org/minimum-rooms-for-m-events-of-n-batches-with-given-schedule/
+
+76. line 483: duplicate URL (sheet Strings)
+   Missing Permutations in a list -> https://www.geeksforgeeks.org/missing-permutations-list/
+
+77. line 485: duplicate URL (sheet Strings)
+   Mobile Numeric Keypad Problem -> https://www.geeksforgeeks.org/mobile-numeric-keypad-problem/
+
+78. line 487: duplicate URL (sheet Strings)
+   Most frequent word in an array of strings -> https://www.geeksforgeeks.org/frequent-word-array-strings/
+
+79. line 499: duplicate URL (sheet Strings)
+   Number of Larger Elements on right side  in a string -> https://www.geeksforgeeks.org/number-of-larger-elements-on-right-side-in-a-string/
+
+80. line 501: duplicate URL (sheet Strings)
+   Number of distinct permutation a String can have -> https://www.geeksforgeeks.org/number-distinct-permutation-string-can/
+
+81. line 504: duplicate URL (sheet Strings)
+   Number of pairs with Pandigital Concatenation -> https://www.geeksforgeeks.org/number-pairs-pandigital-concatenation/
+
+82. line 505: duplicate URL (sheet Strings)
+   Number of palindromic permutations | Set 1 -> https://www.geeksforgeeks.org/number-of-palindromic-permutations-set-1/
+
+83. line 508: duplicate URL (sheet Strings)
+   Number of strings of length N with no palindromic sub string -> https://www.geeksforgeeks.org/number-string-length-n-no-palindromic-sub-string/
+
+84. line 509: duplicate URL (sheet Strings)
+   Number of subsequences as “ab” in a string repeated K times -> https://www.geeksforgeeks.org/number-subsequences-ab-string-repeated-k-times/
+
+85. line 519: duplicate URL (sheet Strings)
+   Pairs of complete strings in two sets of strings -> https://www.geeksforgeeks.org/pairs-of-complete-strings-in-two-sets-of-strings/
+
+86. line 520: duplicate URL (sheet Strings)
+   Pairs whose concatenation contain all digits -> https://www.geeksforgeeks.org/pairs-whose-concatenation-contain-digits/
+
+87. line 524: duplicate URL (sheet Strings)
+   Palindrome pair in an array of words (or strings) -> https://www.geeksforgeeks.org/palindrome-pair-in-an-array-of-words-or-strings/
+
+88. line 534: duplicate URL (sheet Strings)
+   Permutation of a string with maximum number of characters greater than its adjacent characters -> https://www.geeksforgeeks.org/permutation-of-a-string-with-maximum-number-of-characters-greater-than-its-adjacent-characters/
+
+89. line 535: duplicate URL (sheet Strings)
+   Permutations of a given string using STL -> https://www.geeksforgeeks.org/permutations-of-a-given-string-using-stl/
+
+90. line 540: duplicate URL (sheet Strings)
+   Possibility of moving out of maze -> https://www.geeksforgeeks.org/possibility-moving-maze/
+
+91. line 544: duplicate URL (sheet Strings)
+   Power Set in Lexicographic order -> https://www.geeksforgeeks.org/powet-set-lexicographic-order/
+
+92. line 553: duplicate URL (sheet Strings)
+   Print Kth character in sorted concatenated substrings of a string -> https://www.geeksforgeeks.org/print-kth-character-sorted-concatenated-substrings-string/
+
+93. line 566: duplicate URL (sheet Strings)
+   Print all palindromic partitions of a string -> https://www.geeksforgeeks.org/print-palindromic-partitions-string/
+
+94. line 567: duplicate URL (sheet Strings)
+   Print all permutations in sorted (lexicographic) order -> https://www.geeksforgeeks.org/lexicographic-permutations-of-string/
+
+95. line 568: duplicate URL (sheet Strings)
+   Print all permutations with repetition of characters -> https://www.geeksforgeeks.org/print-all-permutations-with-repetition-of-characters/
+
+96. line 569: duplicate URL (sheet Strings)
+   Print all possible strings that can be made by placing spaces -> https://www.geeksforgeeks.org/print-possible-strings-can-made-placing-spaces/
+
+97. line 570: duplicate URL (sheet Strings)
+   Print all possible words from phone digits -> https://www.geeksforgeeks.org/find-possible-words-phone-digits/
+
+98. line 572: duplicate URL (sheet Strings)
+   Print all subsequences of a string | Iterative Method -> https://www.geeksforgeeks.org/print-subsequences-string-iterative-method/
+
+99. line 574: duplicate URL (sheet Strings)
+   Print all the palindromic permutations of given string in alphabetic order -> https://www.geeksforgeeks.org/print-palindromic-permutations-given-string-alphabetic-order/
+
+100. line 575: duplicate URL (sheet Strings)
+   Print all valid words that are possible using Characters of Array -> https://www.geeksforgeeks.org/print-valid-words-possible-using-characters-array/
+
+101. line 577: duplicate URL (sheet Strings)
+   Print all words matching a pattern in CamelCase Notation Dictonary -> https://www.geeksforgeeks.org/print-words-matching-pattern-camelcase-notation-dictonary/
+
+102. line 583: duplicate URL (sheet Strings)
+   Print distinct sorted permutations with duplicates allowed in input -> https://www.geeksforgeeks.org/print-distinct-sorted-permutations-with-duplicates-allowed/
+
+103. line 592: duplicate URL (sheet Strings)
+   Print shortest path to print a string on screen -> https://www.geeksforgeeks.org/print-shortest-path-print-string-screen/
+
+104. line 600: duplicate URL (sheet Strings)
+   Printing string in plus ‘+’ pattern in the matrix -> https://www.geeksforgeeks.org/printing-string-plus-pattern-matrix/
+
+105. line 602: duplicate URL (sheet Strings)
+   Program for assigning usernames using Trie -> https://www.geeksforgeeks.org/program-for-assigning-usernames-using-trie/
+
+106. line 657: duplicate URL (sheet Strings)
+   Queries on substring palindrome formation -> https://www.geeksforgeeks.org/queries-substring-palindrome-formation/
+
+107. line 661: duplicate URL (sheet Strings)
+   Range Queries for Longest Correct Bracket Subsequence -> https://www.geeksforgeeks.org/range-queries-longest-correct-bracket-subsequence/
+
+108. line 673: duplicate URL (sheet Strings)
+   Recursively remove all adjacent duplicates -> https://www.geeksforgeeks.org/recursively-remove-adjacent-duplicates-given-string/
+
+109. line 689: duplicate URL (sheet Strings)
+   Remove duplicates from a string in O(1) extra space -> https://www.geeksforgeeks.org/remove-duplicates-from-a-string-in-o1-extra-space/
+
+110. line 695: duplicate URL (sheet Strings)
+   Remove the forbidden strings -> https://www.geeksforgeeks.org/remove-forbidden-strings/
+
+111. line 700: duplicate URL (sheet Strings)
+   Removing row or column wise duplicates from matrix of characters -> https://www.geeksforgeeks.org/removing-row-column-wise-duplicates-matrix-characters/
+
+112. line 720: duplicate URL (sheet Strings)
+   Roll the characters of string -> https://www.geeksforgeeks.org/roll-characters-string/
+
+113. line 721: duplicate URL (sheet Strings)
+   Ropes Data Structure (Fast String Concatenation) -> https://www.geeksforgeeks.org/ropes-data-structure-fast-string-concatenation/
+
+114. line 730: duplicate URL (sheet Strings)
+   Sequence Alignment  problem -> https://www.geeksforgeeks.org/sequence-alignment-problem/
+
+115. line 740: duplicate URL (sheet Strings)
+   Smallest number with sum of digits as N and divisible by 10^N -> https://www.geeksforgeeks.org/smallest-number-sum-digits-n-divisible-10n/
+
+116. line 741: duplicate URL (sheet Strings)
+   Smallest window that contains all characters of string itself -> https://www.geeksforgeeks.org/smallest-window-contains-characters-string/
+
+117. line 748: duplicate URL (sheet Strings)
+   Sorting array with conditional swapping -> https://www.geeksforgeeks.org/sorting-array-with-conditional-swapping/
+
+118. line 749: duplicate URL (sheet Strings)
+   Sparse Search -> https://www.geeksforgeeks.org/sparse-search/
+
+119. line 754: duplicate URL (sheet Strings)
+   Square of large number represented as String -> https://www.geeksforgeeks.org/square-of-large-number-represented-as-string/
+
+120. line 762: duplicate URL (sheet Strings)
+   String transformation using XOR and OR -> https://www.geeksforgeeks.org/string-transformation-using-xor-and-or/
+
+121. line 765: duplicate URL (sheet Strings)
+   String with maximum number of unique characters -> https://www.geeksforgeeks.org/string-maximum-number-unique-characters/
+
+122. line 769: duplicate URL (sheet Strings)
+   Substring with highest frequency length product -> https://www.geeksforgeeks.org/substring-highest-frequency-length-product/
+
+123. line 777: duplicate URL (sheet Strings)
+   Sum of two large numbers -> https://www.geeksforgeeks.org/sum-two-large-numbers/
+
+124. line 784: duplicate URL (sheet Strings)
+   Toggle case of a string using Bitwise Operators -> https://www.geeksforgeeks.org/toggle-case-string-using-bitwise-operators/
+
+125. line 800: duplicate URL (sheet Strings)
+   Word Break Problem using Backtracking -> https://www.geeksforgeeks.org/word-break-problem-using-backtracking/
+
+126. line 803: duplicate URL (sheet Strings)
+   Write a  program to print all permutations of a given string -> https://www.geeksforgeeks.org/write-a-c-program-to-print-all-permutations-of-a-given-string/
+
+127. line 804: duplicate URL (sheet Strings)
+   Write a program to reverse an array or string -> https://www.geeksforgeeks.org/write-a-program-to-reverse-an-array-or-string/
+
+128. line 806: duplicate URL (sheet Strings)
+   Write your own strcmp that ignores cases -> https://www.geeksforgeeks.org/write-your-own-strcmp-which-ignores-cases/
+
+129. line 808: duplicate URL (sheet Strings)
+   XOR Encryption by Shifting Plaintext -> https://www.geeksforgeeks.org/xor-encryption-shifting-plaintext/

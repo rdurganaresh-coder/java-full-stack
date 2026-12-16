@@ -1,0 +1,13 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / '../../../../main/java/leetcode/linked_list/lc_0237_delete_node_in_a_linked_list/python'))
+
+import pytest
+
+from Solution0237_DeleteNodeInALinkedList_Approach2 import Solution0237_DeleteNodeInALinkedList_Approach2
+
+
+@pytest.mark.skip(reason="Write this case by hand: no runnable example could be generated")
+def test_add_cases():
+    pass
